@@ -549,6 +549,22 @@ section { padding: 64px 0; }
 .client-logo:hover { filter: grayscale(0%); box-shadow: var(--md-elevation-2); }
 .client-logo img { max-height: 40px; max-width: 110px; object-fit: contain; }
 
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.clients-grid .client-logo {
+  flex-shrink: unset;
+  width: 100%;
+  min-height: 80px;
+}
+.clients-page-intro .body-large {
+  max-width: 52ch;
+  margin: 0 auto;
+}
+
 /* About inverse â€” Gareth */
 .about-grid {
   display: grid;
@@ -1212,6 +1228,55 @@ footer {
 }
 .online-deliverables-list li:last-child {
   margin-bottom: 0;
+}
+
+.philosophy-methodology-card {
+  margin-top: 8px;
+}
+.philosophy-feature {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.philosophy-feature-icon {
+  font-size: 40px;
+  color: var(--md-primary);
+  background: var(--md-primary-container);
+  padding: 16px;
+  border-radius: var(--md-shape-md);
+  flex-shrink: 0;
+}
+.philosophy-closing {
+  margin: 48px auto 0;
+  max-width: 58ch;
+  text-align: center;
+  color: var(--md-on-surface-variant);
+}
+
+@media (max-width: 640px) {
+  .philosophy-feature {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .facilitation-methods {
+    justify-content: center;
+  }
+}
+.facilitation-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.coaching-types-grid {
+  margin-top: 8px;
+}
+.insights-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Resources page */

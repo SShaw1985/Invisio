@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -15,7 +15,7 @@
 <body>
   <header class="top-app-bar">
     <div class="wrap inner">
-      <a class="brand" href="Home.html" aria-label="Invisio home">
+      <a class="brand" href="index.html" aria-label="Invisio home">
         <img src="logo.png" alt="Invisio" width="160" height="40">
       </a>
       <div class="header-actions">
@@ -34,13 +34,7 @@
               </li>
               <li><a href="Facilitation.html" class="nav-dropdown-link" role="menuitem">Facilitation</a></li>
               <li><a href="Coaching.html" class="nav-dropdown-link" role="menuitem">Coaching</a></li>
-              <li class="nav-dropdown-row nav-dropdown-row--flyout">
-                <button type="button" class="nav-dropdown-link nav-flyout-trigger" aria-expanded="false">Insights<span class="material-symbols-rounded nav-chevron-right" aria-hidden="true">chevron_right</span></button>
-                <ul class="nav-flyout" role="menu">
-                  <li><a href="Insights.html" role="menuitem" aria-current="page">What is Insights?</a></li>
-                  <li><a href="Resources.html" role="menuitem">Articles &amp; Brochures</a></li>
-                </ul>
-              </li>
+              <li><a href="Insights.html" class="nav-dropdown-link" role="menuitem" aria-current="page">What is Insights?</a></li>
             </ul>
           </div>
           <div class="nav-item nav-item--has-dropdown">
@@ -82,13 +76,7 @@
       </details>
       <a href="Facilitation.html">Facilitation</a>
       <a href="Coaching.html">Coaching</a>
-      <details class="nav-drawer-nested">
-        <summary>Insights</summary>
-        <div class="nav-drawer-sub">
-          <a href="Insights.html" aria-current="page">What is Insights?</a>
-          <a href="Resources.html">Articles &amp; Brochures</a>
-        </div>
-      </details>
+      <a href="Insights.html" aria-current="page">What is Insights?</a>
     </details>
     <details class="nav-drawer-group">
       <summary>Who we are</summary>
@@ -112,17 +100,75 @@
 
 
     <section class="surface-dim page-content">
-      <div class="wrap page-prose">
-        <p class="body-large">Insights is a suite of custom-designed services including surveys and mystery customers designed for achieving continuous quality improvement.</p>
-        <p>We offer quantitative and qualitative assessments so you understand how your operation is performing — an objective measurement system teams can use for improvement.</p>
-        <h2>Other Insights services</h2>
-        <ul class="body-medium">
-          <li>Test calls — digitally recorded and analysed for coaching</li>
-          <li>Sales audits — in-depth analysis of sales and marketing activity</li>
-          <li>Employee satisfaction surveys</li>
-          <li>FOCUS+ — custom evaluation and tracking for mission-critical procedures</li>
-        </ul>
-        <p><a href="Resources.html">Articles &amp; brochures</a> · <a href="Contact.html">Contact us</a></p>
+      <div class="wrap">
+        <div class="section-header center">
+          <span class="overline">Insights</span>
+          <p class="body-large">Insights is a suite of custom-designed services including surveys and mystery customers designed for achieving continuous quality improvement.</p>
+        </div>
+
+        <article class="card philosophy-methodology-card">
+          <div class="card-content philosophy-feature">
+            <span class="material-symbols-rounded philosophy-feature-icon" aria-hidden="true">insights</span>
+            <div>
+              <h2 class="title-large" style="color: var(--md-primary); margin: 0 0 12px;">What is Insights?</h2>
+              <p class="body-medium" style="margin: 0 0 16px;">We offer quantitative and qualitative assessments so you understand how your operation is performing — an objective measurement system teams can use for continuous improvement.</p>
+              <div class="facilitation-methods" aria-label="Assessment types">
+                <span class="chip">Mystery customer</span>
+                <span class="chip">Surveys</span>
+                <span class="chip">Qualitative</span>
+                <span class="chip">Quantitative</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="section-header center" style="margin-top: 48px;">
+          <span class="overline">Our services</span>
+          <h2 class="headline-large" style="color: var(--md-on-surface);">Other Insights services</h2>
+        </div>
+        <div class="goals-grid goals-grid--2x2">
+          <article class="card goal-card">
+            <div class="card-content">
+              <div class="goal-icon"><span class="material-symbols-rounded">call</span></div>
+              <div>
+                <h3 class="title-medium">Test calls</h3>
+                <p class="body-medium">Digitally recorded and analysed to support coaching and quality standards in customer-facing teams.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card goal-card">
+            <div class="card-content">
+              <div class="goal-icon"><span class="material-symbols-rounded">query_stats</span></div>
+              <div>
+                <h3 class="title-medium">Sales audits</h3>
+                <p class="body-medium">In-depth analysis of sales and marketing activity to identify gaps and opportunities.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card goal-card">
+            <div class="card-content">
+              <div class="goal-icon"><span class="material-symbols-rounded">sentiment_satisfied</span></div>
+              <div>
+                <h3 class="title-medium">Employee satisfaction</h3>
+                <p class="body-medium">Surveys designed to capture honest feedback and drive meaningful workplace improvement.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card goal-card">
+            <div class="card-content">
+              <div class="goal-icon"><span class="material-symbols-rounded">track_changes</span></div>
+              <div>
+                <h3 class="title-medium">FOCUS+</h3>
+                <p class="body-medium">Custom evaluation and tracking for mission-critical procedures across your operation.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="body-large philosophy-closing insights-links">
+          <a href="Resources.html" class="btn btn-filled-tonal">Articles &amp; brochures</a>
+          <a href="Contact.html" class="btn btn-text">Contact us</a>
+        </p>
       </div>
     </section>
 
@@ -137,7 +183,7 @@
 
 
     <div class="footer-logo-bar">
-      <a href="Home.html" aria-label="Invisio home">
+      <a href="index.html" aria-label="Invisio home">
         <img src="logo.png" alt="Invisio" width="160" height="40">
       </a>
     </div>
@@ -167,7 +213,7 @@
         <h4>Services</h4>
         <ul>
           <li><a href="Programmes.html">Programmes</a></li>
-          <li><a href="Home.html#faq">FAQ</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
         </ul>
       </div>
       <div>

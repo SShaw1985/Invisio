@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -15,7 +15,7 @@
 <body>
   <header class="top-app-bar">
     <div class="wrap inner">
-      <a class="brand" href="Home.html" aria-label="Invisio home">
+      <a class="brand" href="index.html" aria-label="Invisio home">
         <img src="logo.png" alt="Invisio" width="160" height="40">
       </a>
       <div class="header-actions">
@@ -34,13 +34,7 @@
               </li>
               <li><a href="Facilitation.html" class="nav-dropdown-link" role="menuitem" aria-current="page">Facilitation</a></li>
               <li><a href="Coaching.html" class="nav-dropdown-link" role="menuitem">Coaching</a></li>
-              <li class="nav-dropdown-row nav-dropdown-row--flyout">
-                <button type="button" class="nav-dropdown-link nav-flyout-trigger" aria-expanded="false">Insights<span class="material-symbols-rounded nav-chevron-right" aria-hidden="true">chevron_right</span></button>
-                <ul class="nav-flyout" role="menu">
-                  <li><a href="Insights.html" role="menuitem">What is Insights?</a></li>
-                  <li><a href="Resources.html" role="menuitem">Articles &amp; Brochures</a></li>
-                </ul>
-              </li>
+              <li><a href="Insights.html" class="nav-dropdown-link" role="menuitem">What is Insights?</a></li>
             </ul>
           </div>
           <div class="nav-item nav-item--has-dropdown">
@@ -82,13 +76,7 @@
       </details>
       <a href="Facilitation.html" aria-current="page">Facilitation</a>
       <a href="Coaching.html">Coaching</a>
-      <details class="nav-drawer-nested">
-        <summary>Insights</summary>
-        <div class="nav-drawer-sub">
-          <a href="Insights.html">What is Insights?</a>
-          <a href="Resources.html">Articles &amp; Brochures</a>
-        </div>
-      </details>
+      <a href="Insights.html">What is Insights?</a>
     </details>
     <details class="nav-drawer-group">
       <summary>Who we are</summary>
@@ -112,18 +100,72 @@
 
 
     <section class="surface-dim page-content">
-      <div class="wrap page-prose">
-        <p class="body-large">Invisio facilitators help groups have productive conversations, reach agreement, and leave with agreed action plans. We hold the process; you own the content.</p>
-        <h2>Our facilitation style</h2>
-        <p>We keep a clear line of thought around the questions that matter. All opinions count; we protect ideas that might otherwise be lost and help groups explore them fully.</p>
-        <p>We bring engagement, relationships, disruption, action, and impact to every event — matching approach to your objectives using ToP, World Café, Open Space, and other methods.</p>
-        <h2>Every session includes</h2>
-        <ul class="body-medium">
-          <li><strong>Opening</strong> — focus and psychological safety</li>
-          <li><strong>Divergence</strong> — explore options and widen thinking</li>
-          <li><strong>Convergence</strong> — decisions and commitments</li>
-          <li><strong>Closing</strong> — wrap-up and inspiration to act</li>
-        </ul>
+      <div class="wrap">
+        <div class="section-header center">
+          <span class="overline">Facilitation</span>
+          <p class="body-large">Invisio facilitators help groups have productive conversations, reach agreement, and leave with agreed action plans. We hold the process; you own the content.</p>
+        </div>
+
+        <article class="card philosophy-methodology-card">
+          <div class="card-content philosophy-feature">
+            <span class="material-symbols-rounded philosophy-feature-icon" aria-hidden="true">forum</span>
+            <div>
+              <h2 class="title-large" style="color: var(--md-primary); margin: 0 0 12px;">Our facilitation style</h2>
+              <p class="body-medium" style="margin: 0 0 12px;">We keep a clear line of thought around the questions that matter. All opinions count; we protect ideas that might otherwise be lost and help groups explore them fully.</p>
+              <p class="body-medium" style="margin: 0 0 16px;">We bring engagement, relationships, disruption, action, and impact to every event — matching the approach to your objectives.</p>
+              <div class="facilitation-methods" aria-label="Methods we use">
+                <span class="chip">ToP</span>
+                <span class="chip">World Café</span>
+                <span class="chip">Open Space</span>
+                <span class="chip chip-assist">And more</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="section-header center" style="margin-top: 48px;">
+          <span class="overline">The framework</span>
+          <h2 class="headline-large" style="color: var(--md-on-surface);">Every session includes</h2>
+          <p class="body-large">Whether two hours or two days, our facilitated events follow four essential phases.</p>
+        </div>
+        <div class="goals-grid goals-grid--2x2">
+          <article class="card goal-card">
+            <div class="card-content">
+              <div class="goal-icon"><span class="material-symbols-rounded">door_open</span></div>
+              <div>
+                <h3 class="title-medium">Opening</h3>
+                <p class="body-medium">Set focus, build psychological safety, and align the group on the task at hand.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card goal-card">
+            <div class="card-content">
+              <div class="goal-icon"><span class="material-symbols-rounded">call_split</span></div>
+              <div>
+                <h3 class="title-medium">Divergence</h3>
+                <p class="body-medium">Explore options, widen thinking, and surface ideas before decisions are made.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card goal-card">
+            <div class="card-content">
+              <div class="goal-icon"><span class="material-symbols-rounded">merge</span></div>
+              <div>
+                <h3 class="title-medium">Convergence</h3>
+                <p class="body-medium">Facilitate decisions, priorities, and commitments the group can stand behind.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card goal-card">
+            <div class="card-content">
+              <div class="goal-icon"><span class="material-symbols-rounded">task_alt</span></div>
+              <div>
+                <h3 class="title-medium">Closing</h3>
+                <p class="body-medium">Wrap up loose ends and inspire clear next steps and ownership to act.</p>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -138,7 +180,7 @@
 
 
     <div class="footer-logo-bar">
-      <a href="Home.html" aria-label="Invisio home">
+      <a href="index.html" aria-label="Invisio home">
         <img src="logo.png" alt="Invisio" width="160" height="40">
       </a>
     </div>
@@ -168,7 +210,7 @@
         <h4>Services</h4>
         <ul>
           <li><a href="Programmes.html">Programmes</a></li>
-          <li><a href="Home.html#faq">FAQ</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
         </ul>
       </div>
       <div>
