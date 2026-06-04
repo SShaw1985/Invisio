@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invisio | Training, Facilitation & Coaching</title>
+  <link rel="icon" type="image/png" href="fav.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff4e5;
+      --cream-deep: #ffcf81;
+      --blush: #fbe4d5;
+      --mist: #eef4f6;
+      --surface: #ffffff;
+      --ink: #3d3d3d;
+      --text: #595959;
+      --muted: #939598;
+      --brand: #f79321;
+      --brand-strong: #e6580d;
+      --brand-soft: #ffcf81;
+      --action-blue: #38748e;
+      --stroke: #e8e8e8;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max: 1200px;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "DM Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(var(--max), 92vw); margin: 0 auto; }
+    .display { font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.08; }
+    h2.display { font-size: clamp(2.2rem, 5vw, 3.5rem); margin: 0 0 24px; }
+    h3.display { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0 0 12px; }
+
+    .icon {
+      width: 22px; height: 22px; flex-shrink: 0;
+      stroke: currentColor; fill: none; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* Header */
+    .topbar {
+      padding: 20px 0;
+      background: transparent;
+      position: absolute;
+      width: 100%;
+      z-index: 20;
+    }
+    .topbar .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand img { height: 42px; width: auto; display: block; }
+    nav ul { margin: 0; padding: 0; list-style: none; display: flex; gap: 1.75rem; }
+    nav a { color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    nav a:hover { color: var(--brand-strong); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      font-family: var(--sans);
+    }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: #000; transform: translateY(-2px); }
+    .btn-brand { background: var(--brand); color: #fff; }
+    .btn-brand:hover { background: var(--brand-strong); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: #fff; }
+
+    /* Hero — obodo centered */
+    .hero {
+      background: var(--cream);
+      padding: 120px 0 64px;
+      text-align: center;
+    }
+    .hero .display {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      max-width: 18ch;
+      margin: 0 auto 28px;
+    }
+    .hero-lead {
+      max-width: 52ch;
+      margin: 0 auto 32px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .hero-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 48px;
+      padding: 0 4vw;
+    }
+    .hero-strip img {
+      width: clamp(100px, 14vw, 160px);
+      height: clamp(100px, 14vw, 160px);
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+    .hero-strip img:nth-child(2) { margin-top: 24px; }
+    .hero-strip img:nth-child(4) { margin-top: 16px; }
+    .hero-strip img.feature {
+      width: clamp(140px, 18vw, 200px);
+      height: clamp(160px, 20vw, 240px);
+      border-radius: var(--radius);
+    }
+
+    /* Section shells */
+    section { padding: 80px 0; }
+    .bg-blush { background: var(--blush); }
+    .bg-cream { background: var(--cream); }
+    .bg-mist { background: var(--mist); }
+    .bg-white { background: var(--surface); }
+
+    /* Meet the team — bento */
+    .team-section .layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .team-bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 14px;
+    }
+    .bento-cell {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      position: relative;
+      min-height: 140px;
+    }
+    .bento-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .bento-cell.tall { grid-row: span 2; min-height: 300px; }
+    .bento-cell.wide { grid-column: span 2; }
+    .bento-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 14px;
+      background: linear-gradient(transparent, rgba(61, 61, 61, 0.85));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .bento-label span { display: block; font-weight: 400; font-size: 0.75rem; opacity: 0.9; }
+
+    /* Goals grid — 3 col icons */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .goal-cell {
+      padding: 28px 24px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid rgba(89, 89, 89, 0.08);
+    }
+    .goal-cell .num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--brand-strong);
+      margin-bottom: 12px;
+    }
+    .goal-cell h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .goal-cell p { margin: 0; font-size: 0.92rem; }
+
+    /* Process block */
+    .process-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .process-photo {
+      border-radius: var(--radius);
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+    .process-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .flow-pill {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--brand-soft);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .flow-pill strong { color: var(--brand-strong); }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .stat-box {
+      padding: 20px;
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+    .stat-box strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      color: var(--brand-strong);
+    }
+    .stat-box span { font-size: 0.82rem; color: var(--text); }
+
+    /* Programmes — 3 in a row */
+    .prog-bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .prog-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 1px solid var(--stroke);
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+    }
+    .prog-card.featured {
+      grid-column: span 1;
+      background: linear-gradient(135deg, #fff 0%, var(--cream) 100%);
+      border-color: var(--brand-soft);
+    }
+    .prog-card h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--action-blue);
+      margin: 0 0 12px;
+    }
+    .prog-card p { margin: 0 0 16px; flex: 1; }
+    .prog-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .prog-tags span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--blush);
+      color: var(--brand-strong);
+    }
+
+    /* Outcomes */
+    .outcomes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .outcome-item {
+      padding: 32px 20px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--stroke);
+    }
+    .outcome-item svg { width: 40px; height: 40px; color: var(--brand); margin-bottom: 16px; }
+    .outcome-item h4 { margin: 0 0 8px; font-size: 1rem; color: var(--ink); }
+    .outcome-item p { margin: 0; font-size: 0.88rem; }
+
+    /* Clients marquee */
+    .clients-band {
+      background: var(--muted);
+      padding: 36px 0;
+      overflow: hidden;
+    }
+    .clients-band p {
+      text-align: center;
+      color: #fff;
+      font-weight: 600;
+      margin: 0 0 24px;
+      font-size: 0.95rem;
+    }
+    .clients-track {
+      display: flex;
+      width: max-content;
+      animation: scroll 50s linear infinite;
+    }
+    .clients-track:hover { animation-play-state: paused; }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .clients-set { display: flex; gap: 16px; padding-right: 16px; }
+    .client-logo {
+      flex-shrink: 0;
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 14px 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .client-logo img { max-height: 40px; max-width: 110px; object-fit: contain; }
+
+    /* Testimonials bento */
+    .proof-bento {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .proof-cell {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--stroke);
+    }
+    .proof-cell.large {
+      grid-row: span 2;
+      background: var(--cream);
+      border-color: var(--brand-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .proof-cell .big-stat {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 5rem);
+      color: var(--brand-strong);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .proof-quote p {
+      margin: 0 0 16px;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+    .proof-quote footer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: none;
+      padding: 0;
+    }
+    .proof-quote img.quote-logo { height: 28px; margin-bottom: 12px; object-fit: contain; }
+    .stars { color: var(--brand); letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 8px; }
+
+    /* FAQ */
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid rgba(89, 89, 89, 0.15);
+    }
+    .faq-item button {
+      width: 100%;
+      text-align: left;
+      padding: 20px 0;
+      background: none;
+      border: none;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-item button::after {
+      content: "+";
+      font-size: 1.4rem;
+      color: var(--brand);
+      font-weight: 400;
+    }
+    .faq-item.open button::after { content: "−"; }
+    .faq-answer {
+      display: none;
+      padding: 0 0 20px;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* Team grid expanded */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .team-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+    }
+    .team-card.is-hidden { display: none; }
+    .team-card-header {
+      padding: 24px 20px 16px;
+      text-align: center;
+      background: var(--cream);
+    }
+    .team-card img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 12px;
+      border: 3px solid #fff;
+    }
+    .team-card h3 { margin: 0; font-size: 1rem; color: var(--brand-strong); }
+    .team-card .role { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .team-card .team-bio {
+      padding: 16px 20px;
+      margin: 0;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    .team-load { text-align: center; margin-top: 32px; }
+
+    /* Footer obodo */
+    .footer-hero {
+      background: #2d5a6d;
+      padding: 80px 0 48px;
+      text-align: center;
+    }
+    .footer-hero a.email-big {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 48px;
+    }
+    .footer-hero a.email-big:hover { color: var(--brand-soft); }
+    footer {
+      background: var(--blush);
+      padding: 0 0 32px;
+      border-top: 1px solid rgba(89, 89, 89, 0.1);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 32px;
+      padding-top: 32px;
+    }
+    footer h4 { margin: 0 0 12px; font-size: 0.9rem; color: var(--ink); }
+    footer p, footer li, footer a {
+      font-size: 0.88rem;
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 0 8px;
+    }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer a:hover { color: var(--brand-strong); }
+    .copyright {
+      text-align: center;
+      padding-top: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .team-section .layout,
+      .process-layout,
+      .goals-grid,
+      .prog-bento,
+      .outcomes,
+      .proof-bento,
+      .team-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+      .prog-card.featured { grid-column: span 1; }
+      .team-bento { grid-template-columns: 1fr 1fr; }
+      .bento-cell.tall { grid-row: span 1; min-height: 200px; }
+      .proof-cell.large { grid-row: span 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .clients-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
+      .clients-set[aria-hidden="true"] { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap inner">
+      <a class="brand" href="#" aria-label="Invisio home">
+        <img src="logo.png" alt="Invisio" width="180" height="42">
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#programs">What we do</a></li>
+          <li><a href="#team">Who we are</a></li>
+          <li><a href="#clients">Clients</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn btn-dark">Let's talk</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="display">Unleash the potential of your people</h1>
+        <p class="hero-lead">
+          At Invisio, we help people and organisations grow, develop and achieve meaningful results
+          through facilitation, training, and coaching.
+        </p>
+        <a href="#contact" class="btn btn-dark">Book a discovery call</a>
+        <p class="hero-lead" style="margin-top: 20px; font-size: 0.95rem;">
+          Dublin-based · In person, virtual, or hybrid
+        </p>
+      </div>
+      <div class="hero-strip" aria-hidden="true">
+        <img src="tony.png" alt="" width="160" height="160">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80" alt="" width="160" height="160">
+        <img class="feature" src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=500&q=80" alt="" width="200" height="240">
+        <img src="Louise.jpg" alt="" width="160" height="160">
+        <img src="Hannah.jpeg" alt="" width="160" height="160">
+      </div>
+    </section>
+
+    <!-- Meet the team bento -->
+    <section class="team-section bg-white" id="team-preview">
+      <div class="wrap layout">
+        <div>
+          <h2 class="display">Meet your team</h2>
+          <p style="font-size: 1.05rem; max-width: 48ch;">
+            Boutique by design — you work with the same senior facilitators from your first discovery call through to delivery.
+          </p>
+          <p style="font-size: 1rem; max-width: 48ch; margin-top: 16px; color: var(--text);">
+            Invisio is deliberately small: no hand-offs to junior associates, no revolving subcontractor bench.
+            The people you meet at the start are the people who design your programme, facilitate your sessions,
+            and follow up afterwards.
+          </p>
+          <p style="font-size: 1rem; max-width: 48ch; margin-top: 12px; color: var(--text);">
+            That continuity matters when you're building leadership capability, strengthening teams, or navigating
+            conversations that need care, clarity, and practical tools — not a different facilitator every time.
+          </p>
+          <a href="#team" class="btn btn-outline" style="margin-top: 24px;">View full team</a>
+        </div>
+        <div class="team-bento">
+          <div class="bento-cell tall">
+            <img src="tony.png" alt="Tony Shore">
+            <div class="bento-label">Tony Shore<span>Director</span></div>
+          </div>
+          <div class="bento-cell">
+            <img src="Louise.jpg" alt="Louise Macnamara">
+            <div class="bento-label">Louise Macnamara<span>Director</span></div>
+          </div>
+          <div class="bento-cell">
+            <img src="Hannah.jpeg" alt="Hannah Shaw">
+            <div class="bento-label">Hannah Shaw<span>Operations</span></div>
+          </div>
+          <div class="bento-cell wide">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="Team workshop">
+            <div class="bento-label">Workshops that feel human<span>Facilitation · Training · Coaching</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achieve your goals -->
+    <section class="bg-blush" id="goals">
+      <div class="wrap">
+        <h2 class="display" style="text-align: center; max-width: 14ch; margin-left: auto; margin-right: auto;">
+          What we help you achieve
+        </h2>
+        <p style="text-align: center; max-width: 50ch; margin: 0 auto 48px; font-size: 1.05rem;">
+          We believe the best solutions often already exist within your people. Our role is to uncover them,
+          build capability, and create lasting positive change.
+        </p>
+        <div class="goals-grid">
+          <div class="goal-cell">
+            <div class="num">01</div>
+            <h3>Leadership & management</h3>
+            <p>Development programmes that build confident managers and stronger feedback cultures.</p>
+          </div>
+          <div class="goal-cell">
+            <div class="num">02</div>
+            <h3>Project & people skills</h3>
+            <p>Practical training for people running projects or line teams — clear priorities and delivery.</p>
+          </div>
+          <div class="goal-cell">
+            <div class="num">03</div>
+            <h3>Team development</h3>
+            <p>Programmes and workshops that strengthen collaboration, trust, and working agreements.</p>
+          </div>
+          <div class="goal-cell">
+            <div class="num">04</div>
+            <h3>Executive coaching</h3>
+            <p>One-to-one support for leaders navigating complexity, change, and performance.</p>
+          </div>
+          <div class="goal-cell">
+            <div class="num">05</div>
+            <h3>Workshop facilitation</h3>
+            <p>Expert facilitation for meetings, away-days, and sessions that need clear outcomes.</p>
+          </div>
+          <div class="goal-cell">
+            <div class="num">06</div>
+            <h3>Flexible delivery</h3>
+            <p>Engaging learning experiences in person, virtually, or hybrid — tailored to you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="bg-white">
+      <div class="wrap process-layout">
+        <div>
+          <img
+            class="process-photo"
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80"
+            alt="Facilitator with team in workshop"
+            width="900"
+            height="675"
+            loading="lazy"
+          >
+        </div>
+        <div>
+          <h2 class="display">How we work with you</h2>
+          <p>
+            Whether we're facilitating a workshop, delivering training, or providing coaching, we create
+            engaging experiences that work for your context.
+          </p>
+          <div class="process-flow">
+            <span class="flow-pill"><strong>Listen</strong> → your goals</span>
+            <span class="flow-pill"><strong>Design</strong> → your programme</span>
+            <span class="flow-pill"><strong>Deliver</strong> → your teams</span>
+            <span class="flow-pill"><strong>Embed</strong> → lasting change</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box"><strong>15+</strong><span>Client organisations</span></div>
+            <div class="stat-box"><strong>8</strong><span>Experienced facilitators</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programmes -->
+    <section class="bg-cream" id="programs">
+      <div class="wrap">
+        <h2 class="display">Programmes that fit how you work</h2>
+        <p style="max-width: 55ch; margin-bottom: 40px; font-size: 1.05rem;">
+          No one-size-fits-all binders. We listen first, then recommend something that matches your team,
+          culture, and timetable.
+        </p>
+        <div class="prog-bento">
+          <article class="prog-card featured">
+            <div class="prog-tags"><span>Flagship</span><span>Multi-week</span></div>
+            <h3>Leadership & management development</h3>
+            <p>
+              For new and growing managers who want confidence with feedback, coaching, and everyday
+              conversations. Coaching skills, difficult conversations, and accountability routines your
+              teams will feel immediately.
+            </p>
+            <a href="#contact" class="btn btn-dark">Ask about this programme</a>
+          </article>
+          <article class="prog-card">
+            <div class="prog-tags"><span>Teams</span><span>1–2 days</span></div>
+            <h3>Project & people management</h3>
+            <p>Practical training for people running projects or line teams.</p>
+            <a href="#contact" class="btn btn-outline">Learn more</a>
+          </article>
+          <article class="prog-card">
+            <div class="prog-tags"><span>Workshops</span><span>Coaching</span></div>
+            <h3>Teams, coaching & facilitation</h3>
+            <p>Team programmes, executive coaching, and expert facilitation for away-days.</p>
+            <a href="#contact" class="btn btn-outline">Learn more</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcomes -->
+    <section class="bg-white">
+      <div class="wrap">
+        <h2 class="display" style="text-align: center;">The outcome</h2>
+        <p style="text-align: center; max-width: 48ch; margin: 0 auto 40px;">
+          We work with individuals, teams and organisations through the power of people.
+        </p>
+        <div class="outcomes">
+          <div class="outcome-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <h4>People-first sessions</h4>
+            <p>Warm, inclusive facilitation — not death by PowerPoint.</p>
+          </div>
+          <div class="outcome-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            <h4>Practical takeaways</h4>
+            <p>Tools and habits your team uses on Monday morning.</p>
+          </div>
+          <div class="outcome-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <h4>Flexible delivery</h4>
+            <p>Dublin, onsite nationwide, virtual, or hybrid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients -->
+    <div class="clients-band" id="clients">
+      <p>Organisations we're proud to work with</p>
+      <div class="clients-marquee" aria-label="Client logos" style="overflow:hidden;">
+        <div class="clients-track">
+          <div class="clients-set">
+            <div class="client-logo"><img src="Clients/bc alexion.jpg" alt="Alexion" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc danske bank.png" alt="Danske Bank" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc depuy synthes.png" alt="DePuy Synthes" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc dublin airport authority.png" alt="DAA" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc fenergo.jpg" alt="Fenergo" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc liberty insurance.png" alt="Liberty Insurance" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc matheson.png" alt="Matheson" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc noonan.png" alt="Noonan" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc ryanair.jpg" alt="Ryanair" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc sherry-fitzgerald.jpg" alt="Sherry FitzGerald" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc sky handling partner.png" alt="Sky Handling Partner" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc st patricks hospital.jpg" alt="St Patrick's Hospital" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc toyota.png" alt="Toyota" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bg dalata hotel group.png" alt="Dalata" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bg mufg.png" alt="MUFG" loading="lazy"></div>
+          </div>
+          <div class="clients-set" aria-hidden="true">
+            <div class="client-logo"><img src="Clients/bc alexion.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc danske bank.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc depuy synthes.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc dublin airport authority.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc fenergo.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc liberty insurance.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc matheson.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc noonan.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc ryanair.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc sherry-fitzgerald.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc sky handling partner.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc st patricks hospital.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc toyota.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bg dalata hotel group.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bg mufg.png" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials bento -->
+    <section class="bg-mist">
+      <div class="wrap">
+        <h2 class="display">Kind words from clients</h2>
+        <div class="proof-bento" style="margin-top: 40px;">
+          <div class="proof-cell proof-quote">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <p>Within a month, our line managers were handling difficult conversations with far more confidence. It felt supportive, not corporate.</p>
+            <footer>Head of HR · Financial services</footer>
+          </div>
+          <div class="proof-cell large">
+            <div class="big-stat">15+</div>
+            <p style="margin: 0; font-weight: 600; color: var(--ink);">Organisations trust Invisio</p>
+            <p style="margin-top: 12px; font-size: 0.9rem;">Read what our clients have shared below — and <a href="#contact" style="color: var(--brand-strong);">get in touch</a> to start a conversation.</p>
+          </div>
+          <div class="proof-cell proof-quote">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <p>They took time to understand our culture first. Meetings got shorter and decisions clearer.</p>
+            <footer>Programme lead · Public sector</footer>
+          </div>
+          <div class="proof-cell proof-quote" style="grid-column: span 2;">
+            <img class="quote-logo" src="Clients/bc toyota.png" alt="Toyota" width="100" height="32">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <p>Invisio helped us facilitate a complex leadership programme with clarity and energy. Participants left with tools they still use.</p>
+            <footer>Learning & development lead · Toyota Ireland</footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full team -->
+    <section class="bg-white" id="team">
+      <div class="wrap">
+        <h2 class="display">The full team</h2>
+        <p style="max-width: 55ch; margin-bottom: 8px;">
+          Invisio is deliberately boutique — you work directly with senior facilitators, not a rotating cast of subcontractors.
+        </p>
+        <div class="team-grid" id="team-grid">
+          <article class="team-card">
+            <div class="team-card-header">
+              <img src="tony.png" alt="Tony Shore" width="96" height="96" loading="lazy">
+              <h3>Tony Shore</h3>
+              <p class="role">Director</p>
+            </div>
+            <p class="team-bio">Tony leads facilitation and leadership programmes across the private and public sector.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-card-header">
+              <img src="Louise.jpg" alt="Louise Macnamara" width="96" height="96" loading="lazy">
+              <h3>Louise Macnamara</h3>
+              <p class="role">Director</p>
+            </div>
+            <p class="team-bio">Louise designs and delivers management development and team programmes.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-card-header">
+              <img src="Hannah.jpeg" alt="Hannah Shaw" width="96" height="96" loading="lazy">
+              <h3>Hannah Shaw</h3>
+              <p class="role">Operations Manager</p>
+            </div>
+            <p class="team-bio">Hannah keeps everything running smoothly from enquiry to delivery.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <div class="team-card-header">
+              <img src="https://ui-avatars.com/api/?name=Ciara+Murphy&background=f79321&color=fff&size=220" alt="Ciara Murphy" width="96" height="96" loading="lazy">
+              <h3>Ciara Murphy</h3>
+              <p class="role">Senior Facilitator</p>
+            </div>
+            <p class="team-bio">Ciara specialises in team development and workshop facilitation.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <div class="team-card-header">
+              <img src="https://ui-avatars.com/api/?name=James+Nolan&background=38748e&color=fff&size=220" alt="James Nolan" width="96" height="96" loading="lazy">
+              <h3>James Nolan</h3>
+              <p class="role">Coach & Facilitator</p>
+            </div>
+            <p class="team-bio">James supports leaders through coaching and tailored programmes.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <div class="team-card-header">
+              <img src="https://ui-avatars.com/api/?name=Emma+Walsh&background=ffcf81&color=595959&size=220" alt="Emma Walsh" width="96" height="96" loading="lazy">
+              <h3>Emma Walsh</h3>
+              <p class="role">Learning Consultant</p>
+            </div>
+            <p class="team-bio">Emma designs learning experiences for virtual and hybrid delivery.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <div class="team-card-header">
+              <img src="https://ui-avatars.com/api/?name=Patrick+Doyle&background=939598&color=fff&size=220" alt="Patrick Doyle" width="96" height="96" loading="lazy">
+              <h3>Patrick Doyle</h3>
+              <p class="role">Facilitator</p>
+            </div>
+            <p class="team-bio">Patrick facilitates workshops with a calm, practical style.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <div class="team-card-header">
+              <img src="https://ui-avatars.com/api/?name=Niamh+Brennan&background=e6580d&color=fff&size=220" alt="Niamh Brennan" width="96" height="96" loading="lazy">
+              <h3>Niamh Brennan</h3>
+              <p class="role">Programme Designer</p>
+            </div>
+            <p class="team-bio">Niamh scopes and shapes programmes from discovery to follow-up.</p>
+          </article>
+        </div>
+        <div class="team-load">
+          <button type="button" class="btn btn-outline" id="team-load-more" aria-controls="team-grid">Load more team members</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-blush" id="faq">
+      <div class="wrap">
+        <h2 class="display" style="text-align: center;">Questions we hear often</h2>
+        <div class="faq-list" style="margin-top: 40px;">
+          <div class="faq-item">
+            <button type="button" aria-expanded="false">Do you only work with large organisations?</button>
+            <div class="faq-answer">No — we work with SMEs, enterprises, and public sector bodies. Programmes are scaled to your team size and goals.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false">Can you deliver training virtually?</button>
+            <div class="faq-answer">Yes. We design engaging experiences for in-person, virtual, and hybrid environments.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false">How do we get started?</button>
+            <div class="faq-answer">Book a no-pressure discovery call. We'll listen to your context and suggest a sensible next step — even if that's not us.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false">What's the difference between training and facilitation?</button>
+            <div class="faq-answer">Training builds specific skills over time. Facilitation helps a group reach outcomes in a session — we often combine both.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact footer -->
+    <section class="footer-hero" id="contact">
+      <a href="mailto:hello@invisio.ie" class="email-big">hello@invisio.ie</a>
+      <a href="mailto:hello@invisio.ie" class="btn btn-brand">Book a discovery call</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <img src="logo.png" alt="Invisio" height="36" style="margin-bottom: 12px;">
+        <p>Training, facilitation and coaching — unleashing potential.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>hello@invisio.ie</li>
+          <li>+353 (0)1 234 5678</li>
+          <li>Dublin, Ireland</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#programs">Programmes</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#clients">Clients</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap copyright">© 2026 Invisio. All rights reserved.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var grid = document.getElementById('team-grid');
+      var button = document.getElementById('team-load-more');
+      if (grid && button) {
+        var cards = Array.from(grid.querySelectorAll('.team-card'));
+        var batchSize = 3;
+        var shown = cards.filter(function (c) { return !c.classList.contains('is-hidden'); }).length;
+        function updateBtn() {
+          if (shown >= cards.length) button.hidden = true;
+        }
+        button.addEventListener('click', function () {
+          var next = Math.min(shown + batchSize, cards.length);
+          for (var i = shown; i < next; i++) cards[i].classList.remove('is-hidden');
+          shown = next;
+          updateBtn();
+        });
+        updateBtn();
+      }
+      document.querySelectorAll('.faq-item button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.parentElement;
+          var open = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

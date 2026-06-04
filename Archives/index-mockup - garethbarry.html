@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invisio | Training, Facilitation & Coaching</title>
+  <link rel="icon" type="image/png" href="fav.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #3d3d3d;
+      --navy-deep: #2e2e2e;
+      --surface: #ffffff;
+      --muted-bg: #f4f4f4;
+      --text: #595959;
+      --text-on-dark: #f5f5f5;
+      --muted: #939598;
+      --brand: #f79321;
+      --brand-strong: #e6580d;
+      --brand-soft: #ffcf81;
+      --action-blue: #38748e;
+      --max: 1140px;
+      --sans: "DM Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { width: min(var(--max), 92vw); margin: 0 auto; }
+    .accent { color: var(--brand); }
+    .label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 12px;
+    }
+
+    /* Section notch (Gareth Barry triangle) */
+    .section-notch {
+      position: relative;
+      padding-bottom: 48px;
+    }
+    .section-notch::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 28px solid transparent;
+      border-right: 28px solid transparent;
+      border-top: 24px solid var(--notch-color, #fff);
+    }
+    .section-notch.to-white::after { border-top-color: #fff; }
+    .section-notch.to-navy::after { border-top-color: var(--navy); }
+    .section-notch.to-gray::after { border-top-color: var(--muted-bg); }
+    .section-notch.to-light::after { border-top-color: var(--muted-bg); }
+
+    /* Header */
+    .topbar {
+      position: absolute;
+      width: 100%;
+      z-index: 30;
+      padding: 24px 0;
+    }
+    .topbar .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand img { height: 44px; width: auto; display: block; }
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .menu-icon {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .menu-icon span {
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: #fff;
+    }
+    nav.drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 46, 46, 0.96);
+      z-index: 40;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    nav.drawer.open { display: flex; }
+    nav.drawer a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    nav.drawer a:hover { color: var(--brand); }
+    .drawer-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-brand { background: var(--brand); color: #fff; }
+    .btn-brand:hover { background: var(--brand-strong); transform: translateY(-2px); }
+    .btn-outline-light {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+    }
+    .btn-outline-light:hover { background: #fff; color: var(--navy); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 4vw 100px;
+      background: var(--navy-deep);
+      color: var(--text-on-dark);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(46, 46, 46, 0.75) 0%, rgba(46, 46, 46, 0.92) 100%),
+        url("https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80") center/cover no-repeat;
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero-intro { font-size: 1.15rem; margin: 0 0 16px; opacity: 0.9; }
+    .hero h1 {
+      margin: 0 0 28px;
+      font-size: clamp(2rem, 5.5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 20ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Clients white band */
+    .clients-intro {
+      background: #fff;
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .clients-intro h2 {
+      margin: 0 0 40px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .clients-marquee { overflow: hidden; padding-bottom: 8px; }
+    .clients-track {
+      display: flex;
+      width: max-content;
+      animation: scroll 45s linear infinite;
+    }
+    .clients-track:hover { animation-play-state: paused; }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .clients-set { display: flex; gap: 14px; padding-right: 14px; }
+    .client-logo {
+      flex-shrink: 0;
+      background: var(--muted-bg);
+      border-radius: 8px;
+      padding: 14px 22px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: grayscale(100%);
+      opacity: 0.85;
+      transition: filter 0.2s, opacity 0.2s;
+    }
+    .client-logo:hover { filter: grayscale(0%); opacity: 1; }
+    .client-logo img { max-height: 36px; max-width: 100px; object-fit: contain; }
+
+    /* About dark */
+    .about-dark {
+      background: var(--navy);
+      color: var(--text-on-dark);
+      padding: 88px 0 72px;
+    }
+    .about-dark h2 {
+      margin: 0 0 20px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 16ch;
+    }
+    .about-dark p {
+      max-width: 52ch;
+      font-size: 1.05rem;
+      opacity: 0.92;
+      margin: 0 0 16px;
+    }
+    .services-inline {
+      list-style: none;
+      padding: 0;
+      margin: 28px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .services-inline li {
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Single quote */
+    .quote-feature {
+      background: var(--muted-bg);
+      padding: 88px 4vw;
+      text-align: center;
+    }
+    .quote-feature blockquote {
+      margin: 0 auto 28px;
+      max-width: 42ch;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--navy);
+      border: none;
+      padding: 0;
+    }
+    .quote-feature .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 12px;
+      border: 3px solid var(--brand-soft);
+    }
+    .quote-feature cite {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--brand-strong);
+      font-size: 0.95rem;
+    }
+    .quote-feature cite span {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    /* Testimonials grid */
+    .testimonials-section {
+      background: #fff;
+      padding: 80px 0;
+    }
+    .testimonials-section h2 {
+      text-align: center;
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .testimonial-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .t-card {
+      background: #fff;
+      padding: 36px 32px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+      border-radius: 4px;
+    }
+    .t-card p {
+      margin: 0 0 24px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .t-card .person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .t-card .person img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .t-card .person strong {
+      display: block;
+      color: var(--brand-strong);
+      font-size: 0.9rem;
+    }
+    .t-card .person span { font-size: 0.82rem; color: var(--muted); }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 36px;
+    }
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ddd;
+    }
+    .dots span.active { background: var(--brand); }
+
+    /* Services split */
+    .services-split {
+      background: var(--navy);
+      color: var(--text-on-dark);
+      padding: 88px 0;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .services-split h2 {
+      margin: 0 0 20px;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .services-split h3 {
+      color: var(--brand);
+      margin: 28px 0 12px;
+      font-size: 1.2rem;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      list-style: none;
+      padding: 0;
+    }
+    .tag-list li {
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.78rem;
+      border-radius: 3px;
+    }
+    .visual-panel {
+      position: relative;
+      background: var(--brand);
+      border-radius: 4px;
+      padding: 32px;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-panel img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      object-fit: cover;
+      aspect-ratio: 4/3;
+    }
+
+    /* How we work */
+    .how-section {
+      background: var(--muted-bg);
+      padding: 88px 0;
+    }
+    .how-section h2 {
+      margin: 0 0 32px;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .how-block h4 {
+      margin: 24px 0 8px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .how-block h4:first-child { margin-top: 0; }
+    .how-block p { margin: 0 0 8px; font-size: 0.95rem; }
+    .how-sidebar {
+      background: #fff;
+      padding: 28px;
+      border-left: 4px solid var(--brand);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .how-sidebar h4 { margin: 0 0 12px; color: var(--navy); }
+    .how-sidebar a { color: var(--brand-strong); font-weight: 600; text-decoration: none; }
+    .how-sidebar a:hover { text-decoration: underline; }
+
+    /* Process steps */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+      padding-top: 48px;
+      border-top: 1px solid #ddd;
+    }
+    .step {
+      text-align: center;
+      padding: 16px;
+    }
+    .step strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--brand);
+      margin-bottom: 8px;
+    }
+    .step span { font-size: 0.85rem; color: var(--text); }
+
+    /* CTA */
+    .cta-dark {
+      background: #2d5a6d;
+      color: var(--text-on-dark);
+      padding: 88px 0;
+    }
+    .cta-dark h2 {
+      margin: 0 0 16px;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+    }
+    .cta-dark p {
+      max-width: 48ch;
+      margin: 0 0 32px;
+      opacity: 0.9;
+      font-size: 1.05rem;
+    }
+
+    /* Team */
+    .team-section {
+      background: #fff;
+      padding: 80px 0;
+    }
+    .team-section h2 {
+      text-align: center;
+      margin: 0 0 40px;
+      font-size: 2rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .team-card {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--muted-bg);
+      border-radius: 4px;
+    }
+    .team-card.is-hidden { display: none; }
+    .team-card img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 12px;
+      border: 3px solid var(--brand-soft);
+    }
+    .team-card h3 { margin: 0; color: var(--brand-strong); font-size: 1rem; }
+    .team-card .role { margin: 4px 0 10px; font-size: 0.82rem; color: var(--muted); }
+    .team-card p { margin: 0; font-size: 0.88rem; text-align: left; }
+    .team-load { text-align: center; margin-top: 32px; }
+    .btn-outline-dark {
+      background: transparent;
+      border: 2px solid var(--navy);
+      color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: var(--text-on-dark);
+      padding: 56px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 40px;
+    }
+    .footer-grid h4 {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-soft);
+    }
+    .footer-grid a, .footer-grid li, .footer-grid p {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin: 0 0 8px;
+      list-style: none;
+    }
+    .footer-grid ul { padding: 0; margin: 0; }
+    .footer-grid a:hover { color: var(--brand); }
+    .footer-bar {
+      background: var(--brand);
+      color: #fff;
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .brand-footer img {
+      height: 40px;
+      margin-bottom: 16px;
+      filter: brightness(0) invert(1);
+    }
+
+    @media (max-width: 900px) {
+      .split, .how-grid, .testimonial-cards, .team-grid, .steps-row, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .visual-panel { min-height: 280px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .clients-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
+      .clients-set[aria-hidden="true"] { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap inner">
+      <a class="brand" href="#" aria-label="Invisio home">
+        <img src="logo.png" alt="Invisio" width="180" height="44">
+      </a>
+      <button type="button" class="menu-btn" id="menu-open" aria-label="Open menu">
+        <span>Menu</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="drawer" id="nav-drawer" aria-label="Mobile navigation" hidden>
+    <button type="button" class="drawer-close" id="menu-close" aria-label="Close menu">×</button>
+    <a href="#about">About</a>
+    <a href="#programs">Programmes</a>
+    <a href="#clients">Clients</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero section-notch to-white">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="hero-intro">Welcome to Invisio</p>
+        <h1>Practical <span class="accent">training & facilitation</span> for teams across Ireland</h1>
+        <a href="#contact" class="btn btn-brand">Book a discovery call</a>
+      </div>
+    </section>
+
+    <!-- Clients -->
+    <section class="clients-intro section-notch to-navy" id="clients">
+      <div class="wrap">
+        <h2>Trusted by established <span class="accent">Irish organisations</span></h2>
+      </div>
+      <div class="clients-marquee" aria-label="Client logos">
+        <div class="clients-track">
+          <div class="clients-set">
+            <div class="client-logo"><img src="Clients/bc alexion.jpg" alt="Alexion" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc danske bank.png" alt="Danske Bank" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc depuy synthes.png" alt="DePuy Synthes" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc dublin airport authority.png" alt="DAA" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc fenergo.jpg" alt="Fenergo" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc liberty insurance.png" alt="Liberty Insurance" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc matheson.png" alt="Matheson" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc noonan.png" alt="Noonan" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc ryanair.jpg" alt="Ryanair" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc sherry-fitzgerald.jpg" alt="Sherry FitzGerald" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc sky handling partner.png" alt="Sky Handling Partner" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc st patricks hospital.jpg" alt="St Patrick's" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc toyota.png" alt="Toyota" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bg dalata hotel group.png" alt="Dalata" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bg mufg.png" alt="MUFG" loading="lazy"></div>
+          </div>
+          <div class="clients-set" aria-hidden="true">
+            <div class="client-logo"><img src="Clients/bc alexion.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc danske bank.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc depuy synthes.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc dublin airport authority.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc fenergo.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc liberty insurance.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc matheson.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc noonan.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc ryanair.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc sherry-fitzgerald.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc sky handling partner.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc st patricks hospital.jpg" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bc toyota.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bg dalata hotel group.png" alt="" loading="lazy"></div>
+            <div class="client-logo"><img src="Clients/bg mufg.png" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-dark section-notch to-gray" id="about">
+      <div class="wrap">
+        <span class="label">About us — Creative learning solutions</span>
+        <h2>Empowering your people</h2>
+        <p>
+          At Invisio, we help people and organisations grow, develop and achieve meaningful results.
+          We believe the best solutions often already exist within your teams — our role is to help
+          uncover them, build capability, and create lasting positive change.
+        </p>
+        <p>
+          Whether we're facilitating a workshop, delivering training, or providing coaching, we create
+          engaging learning experiences in person, virtually, or in a hybrid environment.
+        </p>
+        <ul class="services-inline">
+          <li>Leadership & Management</li>
+          <li>Project Management</li>
+          <li>People Management</li>
+          <li>Team Development</li>
+          <li>Executive Coaching</li>
+          <li>Workshop Facilitation</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Featured quote -->
+    <section class="quote-feature section-notch to-white">
+      <blockquote>
+        Within a month, our line managers were handling difficult conversations with far more
+        confidence. It felt supportive, not corporate.
+      </blockquote>
+      <img class="avatar" src="https://i.pravatar.cc/144?img=5" alt="" width="72" height="72">
+      <cite>Head of HR<span>Financial services · Dublin</span></cite>
+    </section>
+
+    <!-- Testimonials pair -->
+    <section class="testimonials-section section-notch to-navy">
+      <div class="wrap">
+        <span class="label" style="text-align: center;">Testimonials</span>
+        <h2>Building great things together</h2>
+        <div class="testimonial-cards">
+          <article class="t-card">
+            <p>
+              Invisio helped us facilitate a complex leadership programme with clarity and energy.
+              Participants left with tools they still use — and genuine enthusiasm for the next session.
+            </p>
+            <div class="person">
+              <img src="https://i.pravatar.cc/104?img=12" alt="" width="52" height="52">
+              <div>
+                <strong>Learning & development lead</strong>
+                <span>Toyota · Ireland</span>
+              </div>
+            </div>
+          </article>
+          <article class="t-card">
+            <p>
+              They took time to understand our culture first. Meetings became shorter and decisions
+              clearer — exactly what we needed.
+            </p>
+            <div class="person">
+              <img src="https://i.pravatar.cc/104?img=32" alt="" width="52" height="52">
+              <div>
+                <strong>Programme lead</strong>
+                <span>Public sector organisation</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="dots" aria-hidden="true">
+          <span class="active"></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programmes split -->
+    <section class="services-split" id="programs">
+      <div class="wrap split">
+        <div>
+          <span class="label">Programmes & services</span>
+          <h2>Training that fits how you work</h2>
+          <p style="opacity: 0.9; margin-bottom: 0;">
+            No one-size-fits-all binders. We listen first, then recommend something that matches your
+            team, culture, and timetable.
+          </p>
+          <h3>Leadership & management development</h3>
+          <p style="opacity: 0.85; font-size: 0.95rem;">
+            Build confidence with feedback, coaching, and the everyday conversations that help managers lead well.
+          </p>
+          <ul class="tag-list">
+            <li>Coaching skills</li>
+            <li>Difficult conversations</li>
+            <li>Team workshops</li>
+            <li>Virtual delivery</li>
+            <li>Executive coaching</li>
+            <li>Facilitation</li>
+          </ul>
+          <a href="#contact" class="btn btn-brand" style="margin-top: 28px;">Ask about a programme</a>
+        </div>
+        <div class="visual-panel">
+          <img
+            src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&q=80"
+            alt="Workshop facilitation session"
+            width="800"
+            height="600"
+            loading="lazy"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- How we work -->
+    <section class="how-section section-notch to-navy">
+      <div class="wrap how-grid">
+        <div class="how-block">
+          <span class="label">How it works</span>
+          <h2>Working with Invisio</h2>
+          <h4>We listen more than we talk</h4>
+          <p>Every programme starts with your goals, culture, and constraints — not a catalogue pick off the shelf.</p>
+          <h4>We have a can-do attitude</h4>
+          <p>Virtual, onsite, or hybrid — we adapt delivery so your people stay engaged and leave with practical tools.</p>
+          <h4>We're people-first, not slide-heavy</h4>
+          <p>Warm, inclusive sessions where everyone can contribute. Practical behaviour change, not generic inspiration.</p>
+        </div>
+        <aside class="how-sidebar">
+          <h4>What we need from you</h4>
+          <p style="font-size: 0.92rem; margin: 0 0 16px; color: var(--text);">
+            A clear sense of what success looks like, access to the right people, and openness to try
+            something tailored.
+          </p>
+          <a href="#contact">Start with a discovery call →</a>
+        </aside>
+      </div>
+      <div class="wrap steps-row">
+        <div class="step"><strong>01</strong><span>Listen to your context</span></div>
+        <div class="step"><strong>02</strong><span>Design your programme</span></div>
+        <div class="step"><strong>03</strong><span>Deliver with energy</span></div>
+        <div class="step"><strong>04</strong><span>Embed lasting change</span></div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team-section" id="team">
+      <div class="wrap">
+        <span class="label" style="text-align: center;">Who we are</span>
+        <h2>Meet the team</h2>
+        <div class="team-grid" id="team-grid">
+          <article class="team-card">
+            <img src="tony.png" alt="Tony Shore" width="96" height="96" loading="lazy">
+            <h3>Tony Shore</h3>
+            <p class="role">Director</p>
+            <p>Tony leads facilitation and leadership programmes across private and public sector.</p>
+          </article>
+          <article class="team-card">
+            <img src="Louise.jpg" alt="Louise Macnamara" width="96" height="96" loading="lazy">
+            <h3>Louise Macnamara</h3>
+            <p class="role">Director</p>
+            <p>Louise designs management development and team programmes.</p>
+          </article>
+          <article class="team-card">
+            <img src="Hannah.jpeg" alt="Hannah Shaw" width="96" height="96" loading="lazy">
+            <h3>Hannah Shaw</h3>
+            <p class="role">Operations Manager</p>
+            <p>Hannah ensures a seamless client experience from enquiry to delivery.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <img src="https://ui-avatars.com/api/?name=Ciara+Murphy&background=f79321&color=fff&size=220" alt="Ciara Murphy" width="96" height="96" loading="lazy">
+            <h3>Ciara Murphy</h3>
+            <p class="role">Senior Facilitator</p>
+            <p>Team development and workshop facilitation specialist.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <img src="https://ui-avatars.com/api/?name=James+Nolan&background=38748e&color=fff&size=220" alt="James Nolan" width="96" height="96" loading="lazy">
+            <h3>James Nolan</h3>
+            <p class="role">Coach & Facilitator</p>
+            <p>Coaching and leadership programmes for managers.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <img src="https://ui-avatars.com/api/?name=Emma+Walsh&background=ffcf81&color=595959&size=220" alt="Emma Walsh" width="96" height="96" loading="lazy">
+            <h3>Emma Walsh</h3>
+            <p class="role">Learning Consultant</p>
+            <p>Virtual and hybrid learning design.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <img src="https://ui-avatars.com/api/?name=Patrick+Doyle&background=939598&color=fff&size=220" alt="Patrick Doyle" width="96" height="96" loading="lazy">
+            <h3>Patrick Doyle</h3>
+            <p class="role">Facilitator</p>
+            <p>Workshops and management programmes.</p>
+          </article>
+          <article class="team-card is-hidden">
+            <img src="https://ui-avatars.com/api/?name=Niamh+Brennan&background=e6580d&color=fff&size=220" alt="Niamh Brennan" width="96" height="96" loading="lazy">
+            <h3>Niamh Brennan</h3>
+            <p class="role">Programme Designer</p>
+            <p>Programme scoping from discovery to follow-up.</p>
+          </article>
+        </div>
+        <div class="team-load">
+          <button type="button" class="btn btn-outline-dark" id="team-load-more">Load more team members</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-dark" id="contact">
+      <div class="wrap">
+        <span class="label">Have a programme in mind?</span>
+        <h2>Let's talk</h2>
+        <p>
+          Book a no-pressure discovery call. We'll listen to what you're trying to achieve and
+          suggest a sensible next step — even if that's not us.
+        </p>
+        <a href="mailto:hello@invisio.ie" class="btn btn-brand">Contact us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand-footer" href="#">
+          <img src="logo.png" alt="Invisio">
+        </a>
+        <p>Training, facilitation and coaching — unleashing potential.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#clients">Clients</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#programs">Programmes</a></li>
+          <li><a href="#contact">Discovery call</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@invisio.ie">hello@invisio.ie</a></li>
+          <li>+353 (0)1 234 5678</li>
+          <li>Dublin, Ireland</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">© 2026 Invisio. All rights reserved.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('menu-open');
+      var closeBtn = document.getElementById('menu-close');
+      var drawer = document.getElementById('nav-drawer');
+      if (openBtn && drawer) {
+        openBtn.addEventListener('click', function () {
+          drawer.classList.add('open');
+          drawer.removeAttribute('hidden');
+        });
+      }
+      if (closeBtn && drawer) {
+        closeBtn.addEventListener('click', function () {
+          drawer.classList.remove('open');
+          drawer.setAttribute('hidden', '');
+        });
+        drawer.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            drawer.classList.remove('open');
+            drawer.setAttribute('hidden', '');
+          });
+        });
+      }
+
+      var grid = document.getElementById('team-grid');
+      var button = document.getElementById('team-load-more');
+      if (grid && button) {
+        var cards = Array.from(grid.querySelectorAll('.team-card'));
+        var batchSize = 3;
+        var shown = cards.filter(function (c) { return !c.classList.contains('is-hidden'); }).length;
+        function updateBtn() {
+          if (shown >= cards.length) button.hidden = true;
+        }
+        button.addEventListener('click', function () {
+          var next = Math.min(shown + batchSize, cards.length);
+          for (var i = shown; i < next; i++) cards[i].classList.remove('is-hidden');
+          shown = next;
+          updateBtn();
+        });
+        updateBtn();
+      }
+    })();
+  </script>
+</body>
+</html>
