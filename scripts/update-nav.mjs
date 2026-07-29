@@ -7,10 +7,10 @@ import { fileURLToPath } from "url";
 import { navPrimary, navDrawer, ROOT } from "./generate-pages.mjs";
 
 const TARGETS = [
-  { file: "Home.html", activeKey: "" },
+  { file: "index.html", activeKey: "" },
   { file: "Contact.html", activeKey: "contact" },
   { file: "Team.html", activeKey: "team" },
-  { file: "Resources.html", activeKey: "articles" },
+  { file: "Resources.html", activeKey: "resources" },
   { file: "template.html", activeKey: "none" },
 ];
 
