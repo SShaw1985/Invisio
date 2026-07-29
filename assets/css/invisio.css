@@ -40,7 +40,7 @@
   --hero-text: #595959;
   --radius-sm: 10px;
   --radius-hero: 16px;
-  --serif: "Lato", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }
@@ -68,21 +68,28 @@ body {
 .wrap { width: min(var(--max), 92vw); margin: 0 auto; }
 
 /* M3 Typography */
+.display-large,
+.display,
+.headline-large,
+.headline-medium,
+h1, h2 {
+  font-family: var(--serif);
+}
 .display-large {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--md-inverse-surface);
 }
 .headline-large {
   font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--md-inverse-surface);
   margin: 0 0 16px;
 }
-.headline-medium { font-size: 1.5rem; font-weight: 500; margin: 0 0 8px; color: var(--md-inverse-surface); }
+.headline-medium { font-size: 1.5rem; font-weight: 600; margin: 0 0 8px; color: var(--md-inverse-surface); }
 .title-large { font-size: 1.375rem; font-weight: 500; margin: 0 0 8px; }
 .title-medium { font-size: 1rem; font-weight: 500; letter-spacing: 0.01em; }
 .body-large { font-size: 1rem; line-height: 1.6; }
@@ -680,7 +687,7 @@ section { padding: 64px 0; }
   flex-shrink: 0;
 }
 
-/* Programmes â€” 3 in a row */
+/* Programmes — 3 in a row */
 .prog-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -689,6 +696,118 @@ section { padding: 64px 0; }
 .prog-card.featured { grid-column: span 1; }
 .prog-card .card-content { padding: 28px; }
 .prog-card .title-large { color: var(--md-secondary); }
+
+/* Homepage services — impact panels */
+.services-impact {
+  background: var(--md-surface-dim);
+  padding: 72px 0;
+}
+.services-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.service-panel {
+  position: relative;
+  display: block;
+  min-height: 420px;
+  border-radius: var(--md-shape-xl);
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: var(--md-elevation-2);
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.35s ease;
+}
+.service-panel:hover,
+.service-panel:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: var(--md-elevation-3);
+}
+.service-panel:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 3px;
+}
+.service-panel > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.2, 0, 0, 1);
+}
+.service-panel:hover > img,
+.service-panel:focus-visible > img {
+  transform: scale(1.06);
+}
+.service-panel-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(45, 90, 109, 0.15) 0%, rgba(45, 90, 109, 0.35) 35%, rgba(45, 90, 109, 0.92) 100%);
+  z-index: 1;
+}
+.service-panel-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.service-panel-num {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--md-primary);
+}
+.service-panel-content .title-large {
+  margin: 0;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.service-panel-content .body-medium {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 32ch;
+}
+.service-panel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--md-primary);
+}
+.service-panel-cta .material-symbols-rounded {
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+.service-panel:hover .service-panel-cta .material-symbols-rounded,
+.service-panel:focus-visible .service-panel-cta .material-symbols-rounded {
+  transform: translateX(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-panel,
+  .service-panel > img,
+  .service-panel-cta .material-symbols-rounded {
+    transition: none;
+  }
+  .service-panel:hover,
+  .service-panel:focus-visible {
+    transform: none;
+  }
+  .service-panel:hover > img,
+  .service-panel:focus-visible > img {
+    transform: none;
+  }
+}
 
 /* Process â€” M3 step indicators + Obodo flow */
 .process-row {
@@ -719,8 +838,8 @@ section { padding: 64px 0; }
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--md-primary);
-  color: var(--md-on-primary);
+  background: var(--md-secondary);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -741,7 +860,7 @@ section { padding: 64px 0; }
   align-items: stretch;
 }
 .stat-card {
-  background: var(--md-primary-container);
+  background: var(--md-cta);
   border-radius: var(--md-shape-lg);
   padding: 32px 24px;
   display: flex;
@@ -749,12 +868,19 @@ section { padding: 64px 0; }
   justify-content: center;
   text-align: center;
   box-shadow: var(--md-elevation-1);
+  color: #fff;
 }
 .stat-card .stat-num {
   font-size: 3.5rem;
   font-weight: 400;
   color: var(--md-primary);
   line-height: 1;
+}
+.stat-card .title-medium {
+  color: #fff;
+}
+.stat-card .body-medium {
+  color: rgba(255, 255, 255, 0.9);
 }
 .t-card .person {
   display: flex;
@@ -957,6 +1083,7 @@ footer {
   .top-app-bar .header-actions > .btn { display: none; }
   .icon-btn { display: inline-flex; }
   .about-grid, .process-row, .goals-grid, .prog-grid, .proof-layout,
+  .services-impact-grid,
   .team-intro, .team-grid, .footer-grid { grid-template-columns: 1fr; }
   .team-profile { grid-template-columns: 1fr; text-align: center; }
   .team-profile-media { margin: 0 auto; }
@@ -964,6 +1091,7 @@ footer {
   .proof-layout .stat-card { grid-row: auto; }
   .team-bento { grid-template-columns: 1fr 1fr; }
   .bento-cell.tall { grid-row: span 1; min-height: 180px; }
+  .service-panel { min-height: 320px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .clients-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
@@ -1201,6 +1329,7 @@ footer {
   margin: 0 0 1em;
 }
 .page-prose h2 {
+  font-family: var(--serif);
   color: var(--md-primary);
   font-size: 1.35rem;
   font-weight: 700;
