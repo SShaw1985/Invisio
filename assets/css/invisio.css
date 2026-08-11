@@ -35,7 +35,7 @@
   --max: 1200px;
   --font: "Lato", system-ui, sans-serif;
   /* Obodo hero tokens */
-  --cream: #fff4e5;
+  --cream: #f4f4f4;
   --ink: #3d3d3d;
   --hero-text: #595959;
   --radius-sm: 10px;
@@ -72,8 +72,11 @@ body {
 .display,
 .headline-large,
 .headline-medium,
-h1, h2 {
+h2 {
   font-family: var(--serif);
+}
+h1 {
+  font-family: var(--font);
 }
 .display-large {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
@@ -704,7 +707,7 @@ section { padding: 64px 0; }
 }
 .services-impact-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 .service-panel {
@@ -789,9 +792,17 @@ section { padding: 64px 0; }
   font-size: 18px;
   transition: transform 0.25s ease;
 }
+.service-panel-content .title-large {
+  text-wrap: balance;
+}
 .service-panel:hover .service-panel-cta .material-symbols-rounded,
 .service-panel:focus-visible .service-panel-cta .material-symbols-rounded {
   transform: translateX(4px);
+}
+@media (max-width: 1200px) {
+  .services-impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .service-panel,
