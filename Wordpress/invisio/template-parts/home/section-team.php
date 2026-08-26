@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage: Team intro + cards.
+ * Homepage: Team intro + bento.
  *
  * @package Invisio
  */
@@ -22,49 +22,22 @@
           </div>
           <div class="team-bento">
             <div class="bento-cell tall">
-              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" alt="">
+              <img src="<?php echo esc_url( invisio_mod_image( 'bento_img_1', 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80' ) ); ?>" alt="">
               <div class="bento-label"><?php echo esc_html( invisio_mod( 'bento_1', 'Leadership that sticks' ) ); ?></div>
             </div>
             <div class="bento-cell">
-              <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=600&q=80" alt="">
+              <img src="<?php echo esc_url( invisio_mod_image( 'bento_img_2', 'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=600&q=80' ) ); ?>" alt="">
               <div class="bento-label"><?php echo esc_html( invisio_mod( 'bento_2', 'Expert facilitation' ) ); ?></div>
             </div>
             <div class="bento-cell">
-              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="">
+              <img src="<?php echo esc_url( invisio_mod_image( 'bento_img_3', 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80' ) ); ?>" alt="">
               <div class="bento-label"><?php echo esc_html( invisio_mod( 'bento_3', 'Practical coaching' ) ); ?></div>
             </div>
             <div class="bento-cell wide">
-              <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&q=80" alt="">
+              <img src="<?php echo esc_url( invisio_mod_image( 'bento_img_4', 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&q=80' ) ); ?>" alt="">
               <div class="bento-label"><?php echo esc_html( invisio_mod( 'bento_4', 'Hands-on sessions people enjoy' ) ); ?></div>
             </div>
           </div>
-        </div>
-
-        <div class="team-grid" id="team-grid">
-          <article class="card team-card">
-            <div class="card-content">
-              <img src="<?php echo esc_url( invisio_img( 'tony.png' ) ); ?>" alt="<?php echo esc_attr( invisio_mod( 'team_1_name', 'Tony Shore' ) ); ?>" width="88" height="88" loading="lazy">
-              <h3 class="title-medium"><?php echo esc_html( invisio_mod( 'team_1_name', 'Tony Shore' ) ); ?></h3>
-              <p class="body-medium"><?php echo esc_html( invisio_mod( 'team_1_role', 'Director · Facilitation & leadership' ) ); ?></p>
-            </div>
-          </article>
-          <article class="card team-card">
-            <div class="card-content">
-              <img src="<?php echo esc_url( invisio_img( 'Louise.jpg' ) ); ?>" alt="<?php echo esc_attr( invisio_mod( 'team_2_name', 'Louise Macnamara' ) ); ?>" width="88" height="88" loading="lazy">
-              <h3 class="title-medium"><?php echo esc_html( invisio_mod( 'team_2_name', 'Louise Macnamara' ) ); ?></h3>
-              <p class="body-medium"><?php echo esc_html( invisio_mod( 'team_2_role', 'Director · Management programmes' ) ); ?></p>
-            </div>
-          </article>
-          <article class="card team-card">
-            <div class="card-content">
-              <img src="<?php echo esc_url( invisio_img( 'Hannah.jpeg' ) ); ?>" alt="<?php echo esc_attr( invisio_mod( 'team_3_name', 'Hannah Shaw' ) ); ?>" width="88" height="88" loading="lazy">
-              <h3 class="title-medium"><?php echo esc_html( invisio_mod( 'team_3_name', 'Hannah Shaw' ) ); ?></h3>
-              <p class="body-medium"><?php echo esc_html( invisio_mod( 'team_3_role', 'Operations Director' ) ); ?></p>
-            </div>
-          </article>
-        </div>
-        <div style="text-align: center; margin-top: 24px;">
-          <a href="<?php echo esc_url( invisio_page_url( 'team' ) ); ?>" class="btn btn-filled-tonal"><?php echo esc_html( invisio_mod( 'team_cta_2', 'Meet the full team' ) ); ?></a>
         </div>
       </div>
     </section>

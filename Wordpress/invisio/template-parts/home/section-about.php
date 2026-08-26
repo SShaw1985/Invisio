@@ -26,7 +26,7 @@ $chips = array_filter( array_map( 'trim', explode( ',', invisio_mod( 'about_chip
         </div>
         <img
           class="about-photo"
-          src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80"
+          src="<?php echo esc_url( invisio_mod_image( 'about_image', 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80' ) ); ?>"
           alt="<?php esc_attr_e( 'Invisio facilitation workshop', 'invisio' ); ?>"
           width="900"
           height="675"

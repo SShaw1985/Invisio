@@ -14,7 +14,7 @@
         </div>
         <div class="services-impact-grid">
           <a href="<?php echo esc_url( invisio_page_url( 'programmes' ) ); ?>" class="service-panel">
-            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80" alt="" loading="lazy" width="900" height="1100">
+            <img src="<?php echo esc_url( invisio_mod_image( 'service_1_image', 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80' ) ); ?>" alt="" loading="lazy" width="900" height="1100">
             <div class="service-panel-shade" aria-hidden="true"></div>
             <div class="service-panel-content">
               <span class="service-panel-num">01</span>
@@ -24,7 +24,7 @@
             </div>
           </a>
           <a href="<?php echo esc_url( invisio_page_url( 'facilitation' ) ); ?>" class="service-panel">
-            <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=900&q=80" alt="" loading="lazy" width="900" height="1100">
+            <img src="<?php echo esc_url( invisio_mod_image( 'service_2_image', 'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=900&q=80' ) ); ?>" alt="" loading="lazy" width="900" height="1100">
             <div class="service-panel-shade" aria-hidden="true"></div>
             <div class="service-panel-content">
               <span class="service-panel-num">02</span>
@@ -34,7 +34,7 @@
             </div>
           </a>
           <a href="<?php echo esc_url( invisio_page_url( 'coaching' ) ); ?>" class="service-panel">
-            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80" alt="" loading="lazy" width="900" height="1100">
+            <img src="<?php echo esc_url( invisio_mod_image( 'service_3_image', 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80' ) ); ?>" alt="" loading="lazy" width="900" height="1100">
             <div class="service-panel-shade" aria-hidden="true"></div>
             <div class="service-panel-content">
               <span class="service-panel-num">03</span>
@@ -44,7 +44,7 @@
             </div>
           </a>
           <a href="<?php echo esc_url( invisio_page_url( 'insights' ) ); ?>" class="service-panel">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80" alt="" loading="lazy" width="900" height="1100">
+            <img src="<?php echo esc_url( invisio_mod_image( 'service_4_image', 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80' ) ); ?>" alt="" loading="lazy" width="900" height="1100">
             <div class="service-panel-shade" aria-hidden="true"></div>
             <div class="service-panel-content">
               <span class="service-panel-num">04</span>

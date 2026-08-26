@@ -7,7 +7,7 @@
 ?>
     <section id="process">
       <div class="wrap process-row">
-        <img class="process-photo" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80" alt="<?php esc_attr_e( 'Workshop', 'invisio' ); ?>" width="900" height="675" loading="lazy">
+        <img class="process-photo" src="<?php echo esc_url( invisio_mod_image( 'process_image', 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80' ) ); ?>" alt="<?php esc_attr_e( 'Workshop', 'invisio' ); ?>" width="900" height="675" loading="lazy">
         <div>
           <span class="overline"><?php echo esc_html( invisio_mod( 'process_overline', 'How it works' ) ); ?></span>
           <h2 class="headline-large" style="color: var(--md-on-surface); font-size: 1.75rem;"><?php echo esc_html( invisio_mod( 'process_title', 'Working with Invisio' ) ); ?></h2>

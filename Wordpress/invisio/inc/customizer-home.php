@@ -22,6 +22,24 @@ function invisio_mod( $key, $default = '' ) {
 }
 
 /**
+ * Image theme mod: uploaded Media Library attachment, or placeholder URL.
+ *
+ * @param string $key         Setting key (without invisio_ prefix). Stores attachment ID.
+ * @param string $default_url Fallback image URL when nothing is uploaded.
+ * @return string
+ */
+function invisio_mod_image( $key, $default_url = '' ) {
+	$id = absint( get_theme_mod( 'invisio_' . $key, 0 ) );
+	if ( $id ) {
+		$url = wp_get_attachment_image_url( $id, 'full' );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	return $default_url;
+}
+
+/**
  * Register Customizer panels / sections / settings.
  *
  * @param WP_Customize_Manager $wp_customize Customizer.
@@ -30,7 +48,7 @@ function invisio_customize_register( $wp_customize ) {
 	$panels = array(
 		'invisio_home' => array(
 			'title'       => __( 'Invisio Homepage', 'invisio' ),
-			'description' => __( 'Edit homepage text. Leave the Home page content empty (or use section shortcodes) so these sections display.', 'invisio' ),
+			'description' => __( 'Edit homepage text and images. Leave the Home page content empty (or use section shortcodes) so these sections display. Images use placeholders until you upload a replacement.', 'invisio' ),
 			'priority'    => 30,
 			'sections'    => invisio_home_customizer_fields(),
 		),
@@ -69,23 +87,44 @@ function invisio_customize_register( $wp_customize ) {
 
 			foreach ( $section['fields'] as $key => $field ) {
 				$setting_id = 'invisio_' . $key;
+				$is_image   = ! empty( $field['image'] );
+
 				$wp_customize->add_setting(
 					$setting_id,
 					array(
-						'default'           => $field['default'],
-						'sanitize_callback' => ! empty( $field['textarea'] ) ? 'sanitize_textarea_field' : 'sanitize_text_field',
+						'default'           => $is_image ? 0 : $field['default'],
+						'sanitize_callback' => $is_image
+							? 'absint'
+							: ( ! empty( $field['textarea'] ) ? 'sanitize_textarea_field' : 'sanitize_text_field' ),
 						'transport'         => 'refresh',
 					)
 				);
 
-				$wp_customize->add_control(
-					$setting_id,
-					array(
-						'label'   => $field['label'],
-						'section' => $panel_id . '_' . $section_id,
-						'type'    => ! empty( $field['textarea'] ) ? 'textarea' : 'text',
-					)
-				);
+				if ( $is_image ) {
+					$wp_customize->add_control(
+						new WP_Customize_Media_Control(
+							$wp_customize,
+							$setting_id,
+							array(
+								'label'       => $field['label'],
+								'description' => ! empty( $field['description'] )
+									? $field['description']
+									: __( 'Leave empty to keep the placeholder image.', 'invisio' ),
+								'section'     => $panel_id . '_' . $section_id,
+								'mime_type'   => 'image',
+							)
+						)
+					);
+				} else {
+					$wp_customize->add_control(
+						$setting_id,
+						array(
+							'label'   => $field['label'],
+							'section' => $panel_id . '_' . $section_id,
+							'type'    => ! empty( $field['textarea'] ) ? 'textarea' : 'text',
+						)
+					);
+				}
 			}
 		}
 	}
@@ -107,6 +146,11 @@ function invisio_home_customizer_fields() {
 				'hero_cta'      => array( 'label' => __( 'Button label', 'invisio' ), 'default' => 'Talk to us' ),
 				'hero_cta_url'  => array( 'label' => __( 'Button link (e.g. #contact)', 'invisio' ), 'default' => '#contact' ),
 				'hero_meta'     => array( 'label' => __( 'Meta line', 'invisio' ), 'default' => 'Dublin-based · In person, virtual, or hybrid' ),
+				'hero_img_1'    => array( 'label' => __( 'Strip image 1', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'hero_img_2'    => array( 'label' => __( 'Strip image 2', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'hero_img_3'    => array( 'label' => __( 'Strip image 3 (feature)', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'hero_img_4'    => array( 'label' => __( 'Strip image 4', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'hero_img_5'    => array( 'label' => __( 'Strip image 5', 'invisio' ), 'image' => true, 'default' => 0 ),
 			),
 		),
 		'clients'      => array(
@@ -134,6 +178,10 @@ function invisio_home_customizer_fields() {
 				'service_4_title'   => array( 'label' => __( 'Panel 4 title', 'invisio' ), 'default' => 'Insights' ),
 				'service_4_text'    => array( 'label' => __( 'Panel 4 text', 'invisio' ), 'default' => 'Surveys, mystery customer programmes and assessments that turn feedback into action.', 'textarea' => true ),
 				'service_4_cta'     => array( 'label' => __( 'Panel 4 CTA', 'invisio' ), 'default' => 'Explore insights' ),
+				'service_1_image'   => array( 'label' => __( 'Panel 1 image', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'service_2_image'   => array( 'label' => __( 'Panel 2 image', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'service_3_image'   => array( 'label' => __( 'Panel 3 image', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'service_4_image'   => array( 'label' => __( 'Panel 4 image', 'invisio' ), 'image' => true, 'default' => 0 ),
 			),
 		),
 		'about'        => array(
@@ -144,6 +192,7 @@ function invisio_home_customizer_fields() {
 				'about_lead'     => array( 'label' => __( 'Lead', 'invisio' ), 'default' => 'At Invisio, we help people and organisations grow, develop and achieve meaningful results. We believe the best solutions often already exist within your teams.', 'textarea' => true ),
 				'about_text'     => array( 'label' => __( 'Supporting text', 'invisio' ), 'default' => 'Whether facilitating a workshop, delivering training, or providing coaching — in person, virtually, or hybrid.', 'textarea' => true ),
 				'about_chips'    => array( 'label' => __( 'Chips (comma-separated)', 'invisio' ), 'default' => 'Leadership, Coaching, Facilitation, Team development' ),
+				'about_image'    => array( 'label' => __( 'Photo', 'invisio' ), 'image' => true, 'default' => 0 ),
 			),
 		),
 		'process'      => array(
@@ -159,6 +208,7 @@ function invisio_home_customizer_fields() {
 				'process_3_text'   => array( 'label' => __( 'Step 3 text', 'invisio' ), 'default' => 'Engaging sessions — your choice of format.' ),
 				'process_4_title'  => array( 'label' => __( 'Step 4 title', 'invisio' ), 'default' => 'Embed' ),
 				'process_4_text'   => array( 'label' => __( 'Step 4 text', 'invisio' ), 'default' => 'Follow-through so habits stick.' ),
+				'process_image'    => array( 'label' => __( 'Photo', 'invisio' ), 'image' => true, 'default' => 0 ),
 			),
 		),
 		'testimonials' => array(
@@ -169,12 +219,15 @@ function invisio_home_customizer_fields() {
 				'testimonial_1_quote'   => array( 'label' => __( 'Quote 1', 'invisio' ), 'default' => 'They took time to understand our culture first. Meetings got shorter and decisions clearer.', 'textarea' => true ),
 				'testimonial_1_name'    => array( 'label' => __( 'Quote 1 name', 'invisio' ), 'default' => 'Programme lead' ),
 				'testimonial_1_meta'    => array( 'label' => __( 'Quote 1 meta', 'invisio' ), 'default' => 'Public sector' ),
+				'testimonial_1_avatar'  => array( 'label' => __( 'Quote 1 avatar', 'invisio' ), 'image' => true, 'default' => 0 ),
 				'stat_number'           => array( 'label' => __( 'Stat number', 'invisio' ), 'default' => '15+' ),
 				'stat_title'            => array( 'label' => __( 'Stat title', 'invisio' ), 'default' => 'Client organisations' ),
 				'stat_text'             => array( 'label' => __( 'Stat text', 'invisio' ), 'default' => 'Trusted across Ireland' ),
 				'testimonial_2_quote'   => array( 'label' => __( 'Quote 2', 'invisio' ), 'default' => 'Invisio facilitated our leadership programme with clarity and energy. Tools participants still use today.', 'textarea' => true ),
 				'testimonial_2_name'    => array( 'label' => __( 'Quote 2 name', 'invisio' ), 'default' => 'L&D lead' ),
 				'testimonial_2_meta'    => array( 'label' => __( 'Quote 2 meta', 'invisio' ), 'default' => 'Toyota Ireland' ),
+				'testimonial_2_logo'    => array( 'label' => __( 'Quote 2 logo', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'testimonial_2_avatar'  => array( 'label' => __( 'Quote 2 avatar', 'invisio' ), 'image' => true, 'default' => 0 ),
 			),
 		),
 		'team'         => array(
@@ -186,17 +239,14 @@ function invisio_home_customizer_fields() {
 				'team_text_1'   => array( 'label' => __( 'Paragraph 1', 'invisio' ), 'default' => 'Invisio is deliberately small: no hand-offs to junior associates, no revolving subcontractor bench. The people you meet at the start are the people who design your programme, facilitate your sessions, and follow up afterwards.', 'textarea' => true ),
 				'team_text_2'   => array( 'label' => __( 'Paragraph 2', 'invisio' ), 'default' => "That continuity matters when you're building leadership capability, strengthening teams, or navigating conversations that need care, clarity, and practical tools — not a different facilitator every time.", 'textarea' => true ),
 				'team_cta'      => array( 'label' => __( 'Button label', 'invisio' ), 'default' => 'View full team' ),
-				'team_cta_2'    => array( 'label' => __( 'Bottom button label', 'invisio' ), 'default' => 'Meet the full team' ),
-				'team_1_name'   => array( 'label' => __( 'Card 1 name', 'invisio' ), 'default' => 'Tony Shore' ),
-				'team_1_role'   => array( 'label' => __( 'Card 1 role', 'invisio' ), 'default' => 'Director · Facilitation & leadership' ),
-				'team_2_name'   => array( 'label' => __( 'Card 2 name', 'invisio' ), 'default' => 'Louise Macnamara' ),
-				'team_2_role'   => array( 'label' => __( 'Card 2 role', 'invisio' ), 'default' => 'Director · Management programmes' ),
-				'team_3_name'   => array( 'label' => __( 'Card 3 name', 'invisio' ), 'default' => 'Hannah Shaw' ),
-				'team_3_role'   => array( 'label' => __( 'Card 3 role', 'invisio' ), 'default' => 'Operations Director' ),
 				'bento_1'       => array( 'label' => __( 'Bento label 1', 'invisio' ), 'default' => 'Leadership that sticks' ),
 				'bento_2'       => array( 'label' => __( 'Bento label 2', 'invisio' ), 'default' => 'Expert facilitation' ),
 				'bento_3'       => array( 'label' => __( 'Bento label 3', 'invisio' ), 'default' => 'Practical coaching' ),
 				'bento_4'       => array( 'label' => __( 'Bento label 4', 'invisio' ), 'default' => 'Hands-on sessions people enjoy' ),
+				'bento_img_1'   => array( 'label' => __( 'Bento image 1', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'bento_img_2'   => array( 'label' => __( 'Bento image 2', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'bento_img_3'   => array( 'label' => __( 'Bento image 3', 'invisio' ), 'image' => true, 'default' => 0 ),
+				'bento_img_4'   => array( 'label' => __( 'Bento image 4', 'invisio' ), 'image' => true, 'default' => 0 ),
 			),
 		),
 		'faq'          => array(
