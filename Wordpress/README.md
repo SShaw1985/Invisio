@@ -76,7 +76,7 @@ You can mix shared sections across page types (e.g. put `clients-quotes` on a se
 
 ## Editable layout components (recommended)
 
-Paste into the page **Text** tab (Classic Editor). Theme version **1.4.8** expands these shortcodes before `wpautop` so the Visual editor is less likely to break them.
+Paste into the page **Text** tab (Classic Editor). Theme version **1.5.3** expands these shortcodes before `wpautop` so the Visual editor is less likely to break them.
 
 | Shortcode | Purpose |
 |---|---|
@@ -87,6 +87,10 @@ Paste into the page **Text** tab (Classic Editor). Theme version **1.4.8** expan
 | `[invisio_goals overline="..." title="..." lead="..."]` + nested `[invisio_goal icon="..." title="..."]Text[/invisio_goal]` | 2×2 card grid |
 | `[invisio_page_cta title="..." button="..."]Text[/invisio_page_cta]` | Bottom CTA |
 | `[invisio_page_links primary="..." primary_url="slug" secondary="..." secondary_url="slug"]` | Mid-page button row (e.g. History / Insights) |
+| `[invisio_team_open]` / `[invisio_team_close]` | Team profiles band (`Team.html` layout) |
+| `[invisio_team_member name="..." role="..." image="762" email="..." phone="..."]Bio||Bio[/invisio_team_member]` | One team profile (`image` = Media Library ID, URL, or theme filename) |
+| `[invisio_contact_open]` / `[invisio_contact_close]` | Contact 3-column grid wrapper |
+| `[invisio_contact_card title="..." phones="..." text="..." cf7="id"]` | Contact column (self-closing — use attributes, not HTML between tags) |
 | `[invisio_prose]...[/invisio_prose]` | Simple prose wrapper |
 
 **Important:** Do not wrap other shortcodes inside `[invisio_band]…[/invisio_band]` — the Classic / block editor breaks that and leaves an empty `.wrap`. Use `[invisio_section_open]` … `[invisio_section_close]` instead.

@@ -1203,6 +1203,45 @@ footer {
 }
 .contact-form .btn-filled { width: 100%; margin-top: 8px; min-height: 48px; }
 
+/* Contact Form 7 inside a contact card */
+.contact-card .wpcf7 { margin-top: 4px; }
+.contact-card .wpcf7 label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--md-on-surface-variant);
+}
+.contact-card .wpcf7 input[type="text"],
+.contact-card .wpcf7 input[type="email"],
+.contact-card .wpcf7 input[type="tel"],
+.contact-card .wpcf7 input[type="url"],
+.contact-card .wpcf7 textarea,
+.contact-card .wpcf7 select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-sm);
+  padding: 10px 12px;
+  font: inherit;
+  background: var(--md-surface-container-lowest);
+}
+.contact-card .wpcf7 textarea { min-height: 88px; resize: vertical; }
+.contact-card .wpcf7 input[type="submit"],
+.contact-card .wpcf7 .wpcf7-submit {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--md-shape-sm);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+.contact-card .wpcf7-response-output { margin: 12px 0 0; }
+
 .contact-map-section .section-header.center {
   margin-bottom: 32px;
 }

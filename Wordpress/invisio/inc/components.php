@@ -33,6 +33,9 @@ function invisio_component_tags() {
 		'invisio_team_close',
 		'invisio_team_member',
 		'invisio_contact_channels',
+		'invisio_contact_open',
+		'invisio_contact_close',
+		'invisio_contact_card',
 		'invisio_prose',
 		'invisio_section',
 	);
@@ -56,6 +59,7 @@ function invisio_reassemble_enclosing_shortcodes( $content ) {
 		'invisio_page_links',
 		'invisio_team_member',
 		'invisio_contact_channels',
+		'invisio_contact_card',
 		'invisio_prose',
 	);
 
@@ -755,6 +759,140 @@ function invisio_sc_contact_channels( $atts, $content = null ) {
 	return $html;
 }
 add_shortcode( 'invisio_contact_channels', 'invisio_sc_contact_channels' );
+
+/**
+ * Decode editor-escaped HTML and smart quotes from the Visual editor.
+ *
+ * @param string $content Raw content.
+ * @return string
+ */
+function invisio_unescape_editor_html( $content ) {
+	$content = html_entity_decode( (string) $content, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$content = str_replace(
+		array( "\xC2\xA0", '“', '”', '‘', '’', '″', '′' ),
+		array( ' ', '"', '"', "'", "'", '"', "'" ),
+		$content
+	);
+	return $content;
+}
+
+/**
+ * Expand nested shortcodes (e.g. Contact Form 7) even during early Invisio-only expand.
+ *
+ * @param string $content Inner content.
+ * @return string
+ */
+function invisio_do_nested_shortcodes( $content ) {
+	$content = invisio_unescape_editor_html( $content );
+	$content = trim( shortcode_unautop( $content ) );
+	if ( '' === $content ) {
+		return '';
+	}
+
+	global $shortcode_tags;
+	$prev = $shortcode_tags;
+	if ( ! empty( $GLOBALS['invisio_all_shortcode_tags'] ) && is_array( $GLOBALS['invisio_all_shortcode_tags'] ) ) {
+		$shortcode_tags = $GLOBALS['invisio_all_shortcode_tags'];
+	}
+	$html = do_shortcode( $content );
+	$shortcode_tags = $prev;
+
+	return $html;
+}
+
+/**
+ * [invisio_contact_open]
+ * Opens the 3-column contact grid. Pair with [invisio_contact_close].
+ */
+function invisio_sc_contact_open() {
+	return '<section id="contact-channels"><div class="wrap contact-grid">';
+}
+add_shortcode( 'invisio_contact_open', 'invisio_sc_contact_open' );
+
+/**
+ * [invisio_contact_close]
+ */
+function invisio_sc_contact_close() {
+	return '</div></section>';
+}
+add_shortcode( 'invisio_contact_close', 'invisio_sc_contact_close' );
+
+/**
+ * [invisio_contact_card title="Call us now!" phones="+353 45 900810|+353 45 900812"]
+ * [invisio_contact_card title="Chat with us" id="chat" text="Para one.||Para two."]
+ * [invisio_contact_card title="Schedule a call" id="contact-form" text="Intro." cf7="c8f1f2f"]
+ *
+ * Prefer attributes (self-closing). Do not put HTML between tags — the Visual editor escapes it.
+ *
+ * @param array       $atts    Attributes.
+ * @param string|null $content Optional body (avoid if possible).
+ * @return string
+ */
+function invisio_sc_contact_card( $atts, $content = null ) {
+	$atts = shortcode_atts(
+		array(
+			'title'  => '',
+			'id'     => '',
+			'phones' => '',
+			'text'   => '',
+			'cf7'    => '',
+		),
+		$atts,
+		'invisio_contact_card'
+	);
+
+	$body = '';
+
+	// Phone list from phones="a|b" or phones="a, b"
+	$phones = array_filter(
+		array_map(
+			'trim',
+			preg_split( '/\s*[|,]\s*/', (string) $atts['phones'] )
+		)
+	);
+	if ( $phones ) {
+		$body .= '<ul class="tel-list">';
+		foreach ( $phones as $phone ) {
+			$tel   = preg_replace( '/[^\d+]/', '', $phone );
+			$body .= '<li><a href="tel:' . esc_attr( $tel ) . '">' . esc_html( $phone ) . '</a></li>';
+		}
+		$body .= '</ul>';
+	}
+
+	// Paragraphs from text="one.||two."
+	if ( $atts['text'] ) {
+		$parts = preg_split( '/\s*\|\|\s*/', invisio_unescape_editor_html( $atts['text'] ) );
+		foreach ( $parts as $part ) {
+			$part = trim( $part );
+			if ( '' === $part ) {
+				continue;
+			}
+			$body .= '<p class="body-medium">' . esc_html( $part ) . '</p>';
+		}
+	}
+
+	// Contact Form 7 by id
+	if ( $atts['cf7'] ) {
+		$GLOBALS['invisio_contact_cf7_id'] = sanitize_text_field( $atts['cf7'] );
+		$body                             .= invisio_get_contact_form_html();
+		unset( $GLOBALS['invisio_contact_cf7_id'], $GLOBALS['invisio_contact_form_html'] );
+	}
+
+	// Optional enclosing content (decode if Visual editor escaped HTML)
+	$inner = invisio_do_nested_shortcodes( (string) $content );
+	if ( $inner && ! preg_match( '#^(\s*<p>\s*(?:&nbsp;)?\s*</p>\s*)+$#i', $inner ) ) {
+		$body .= $inner;
+	}
+
+	$id_attr = $atts['id'] ? ' id="' . esc_attr( $atts['id'] ) . '"' : '';
+
+	ob_start();
+	?>
+	<article class="card contact-card"<?php echo $id_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><div class="card-content"><?php if ( $atts['title'] ) : ?><h2 class="title-large"><?php echo esc_html( $atts['title'] ); ?></h2><?php endif; ?><?php echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div></article>
+	<?php
+	return trim( ob_get_clean() );
+}
+add_shortcode( 'invisio_contact_card', 'invisio_sc_contact_card' );
 
 /**
  * [invisio_prose]Freeform paragraphs / lists[/invisio_prose]
