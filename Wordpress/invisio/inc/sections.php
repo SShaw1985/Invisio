@@ -230,17 +230,25 @@ function invisio_get_contact_form_html() {
 	$cf7_id = apply_filters( 'invisio_contact_cf7_id', $cf7_id );
 	$cf7_id = sanitize_text_field( $cf7_id );
 
-	if ( $cf7_id && shortcode_exists( 'contact-form-7' ) ) {
-		global $shortcode_tags;
-		$prev = $shortcode_tags;
-		if ( ! empty( $GLOBALS['invisio_all_shortcode_tags'] ) && is_array( $GLOBALS['invisio_all_shortcode_tags'] ) ) {
-			$shortcode_tags = $GLOBALS['invisio_all_shortcode_tags'];
-		}
-		$html = do_shortcode( '[contact-form-7 id="' . esc_attr( $cf7_id ) . '"]' );
+	global $shortcode_tags;
+	$all_tags = ( ! empty( $GLOBALS['invisio_all_shortcode_tags'] ) && is_array( $GLOBALS['invisio_all_shortcode_tags'] ) )
+		? $GLOBALS['invisio_all_shortcode_tags']
+		: $shortcode_tags;
+
+	// During early expand shortcode_exists('contact-form-7') is false — check the full tag list.
+	if ( $cf7_id && isset( $all_tags['contact-form-7'] ) ) {
+		$prev           = $shortcode_tags;
+		$shortcode_tags = $all_tags;
+		$html           = do_shortcode( '[contact-form-7 id="' . esc_attr( $cf7_id ) . '"]' );
 		$shortcode_tags = $prev;
 		if ( $html && false === strpos( $html, '[contact-form-7' ) ) {
 			return $html;
 		}
+	}
+
+	// If a CF7 id was requested, do not fall back to the starter form.
+	if ( $cf7_id ) {
+		return '<p class="body-medium">' . esc_html__( 'Contact form could not be loaded. Check that Contact Form 7 is active and the form id is correct.', 'invisio' ) . '</p>';
 	}
 
 	ob_start();

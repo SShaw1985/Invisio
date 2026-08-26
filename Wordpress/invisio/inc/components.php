@@ -33,6 +33,7 @@ function invisio_component_tags() {
 		'invisio_team_close',
 		'invisio_team_member',
 		'invisio_contact_channels',
+		'invisio_contact_grid',
 		'invisio_contact_open',
 		'invisio_contact_close',
 		'invisio_contact_card',
@@ -59,7 +60,7 @@ function invisio_reassemble_enclosing_shortcodes( $content ) {
 		'invisio_page_links',
 		'invisio_team_member',
 		'invisio_contact_channels',
-		'invisio_contact_card',
+		'invisio_contact_grid',
 		'invisio_prose',
 	);
 
@@ -801,8 +802,30 @@ function invisio_do_nested_shortcodes( $content ) {
 }
 
 /**
+ * [invisio_contact_grid]
+ *   [invisio_contact_card ...]
+ *   [invisio_contact_card ...]
+ * [/invisio_contact_grid]
+ *
+ * Keeps all cards inside the 3-column grid (avoids open/close being closed early).
+ *
+ * @param array       $atts    Attributes.
+ * @param string|null $content Nested card shortcodes.
+ * @return string
+ */
+function invisio_sc_contact_grid( $atts, $content = null ) {
+	$inner = trim( (string) $content );
+	$inner = shortcode_unautop( $inner );
+	// Expand nested Invisio cards (and CF7 if present) while full tag list is available.
+	$inner = invisio_do_nested_shortcodes( $inner );
+
+	return '<section id="contact-channels"><div class="wrap contact-grid">' . $inner . '</div></section>';
+}
+add_shortcode( 'invisio_contact_grid', 'invisio_sc_contact_grid' );
+
+/**
  * [invisio_contact_open]
- * Opens the 3-column contact grid. Pair with [invisio_contact_close].
+ * Prefer [invisio_contact_grid]…[/invisio_contact_grid] instead.
  */
 function invisio_sc_contact_open() {
 	return '<section id="contact-channels"><div class="wrap contact-grid">';
