@@ -1,0 +1,27 @@
+[invisio_page_hero lead="Find exclusive articles, content and news provided by our expert facilitators and trainers."]Articles & Brochures[/invisio_page_hero]
+
+[invisio_resources]
+
+[invisio_brochure_grid title="Brochures" id="brochures"]
+[invisio_brochure title="Introducing Invisio" image="1579" url="https://invisio.ie/wp-content/uploads/2020/05/Introducing-Invisio.pdf"]
+[invisio_brochure title="Our Directory of Services" image="1586" url="https://invisio.ie/3d-flip-book/directory-of-services-2024/"]
+[invisio_brochure title="ILM Diploma" image="2728" url="https://invisio.ie/wp-content/uploads/2021/02/ILM-Diploma-in-Leadership-and-Management.pdf"]
+[invisio_brochure title="ILM Award in Leadership and Management" image="1585" url="https://invisio.ie/wp-content/uploads/2021/02/ILM-Award-in-Leadership-and-Management.pdf"]
+[invisio_brochure title="Invisio Coaching" image="3035" url="https://invisio.ie/wp-content/uploads/2024/06/One-to-One-Coaching-nof-231113-1.pdf"]
+[invisio_brochure title="Team Coaching" image="1670" url="https://invisio.ie/wp-content/uploads/2020/05/Team-Coaching-by-Invisio.pdf"]
+[/invisio_brochure_grid]
+
+[invisio_article_grid title="Articles" id="articles"]
+[invisio_article title="The Rise and Power of Team Coaching" image="1564" url="http://invisio.ie/wp-content/uploads/2020/04/Article-IITD-Team-Coaching.pdf" author="Louise McNamara" foot="The Rise and Power of Team Coaching by Louise McNamara"]
+[invisio_article title="Great Meetings" image="1563" url="http://invisio.ie/wp-content/uploads/2020/04/Article-IITD-Meetings.pdf" author="Tony Shone" foot="Great Meetings by Tony Shone"]
+[invisio_article title="The Engaged Employee" image="1562" url="http://invisio.ie/wp-content/uploads/2020/04/Article-IITD-Employee-Engagement.pdf" author="Danny Sheahan" foot="The Engaged Employee by Danny Sheahan"]
+[invisio_article title="Customer Stories Trump Customer Satisfaction" image="1560" url="http://invisio.ie/wp-content/uploads/2020/04/Article-IITD-Customer-Experience.pdf" author="Betty Nerney" foot="Customer Stories Trump Customer Satisfaction by Betty Nerney"]
+[invisio_article title="Building a Coaching Culture" image="2081" url="http://invisio.ie/wp-content/uploads/2020/06/Article-IITD-Building-a-Coaching-Culture.pdf" author="Louise Mc Namara" foot="Building a Coaching Culture by Louise Mc Namara"]
+[invisio_article title="Navigating Uncharted Waters - Lessons from Fellow L&D Professionals" image="2625" url="https://invisio.ie/wp-content/uploads/2021/02/Article-IITD-Navigating-Uncharted-Waters.pdf" author="Tony Shone" foot="Navigating Uncharted Waters - Lessons from Fellow L&D Professionals by Tony Shone"]
+[/invisio_article_grid]
+
+[invisio_resources_notice]
+
+[/invisio_resources]
+
+[invisio_page_cta title="Can't find what you're looking for?" button="Get In Touch Today"]Reach out to a member of our team, and we'll do our best to help.[/invisio_page_cta]

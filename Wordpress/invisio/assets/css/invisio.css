@@ -1572,9 +1572,19 @@ footer {
 }
 .brochure-grid,
 .article-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 28px 24px;
+}
+.brochure-grid > p,
+.article-grid > p {
+  display: none !important;
+}
+@media (max-width: 900px) {
+  .brochure-grid,
+  .article-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 .brochure-item {
   display: flex;

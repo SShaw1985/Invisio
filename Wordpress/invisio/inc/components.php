@@ -37,6 +37,12 @@ function invisio_component_tags() {
 		'invisio_contact_open',
 		'invisio_contact_close',
 		'invisio_contact_card',
+		'invisio_resources',
+		'invisio_brochure_grid',
+		'invisio_brochure',
+		'invisio_article_grid',
+		'invisio_article',
+		'invisio_resources_notice',
 		'invisio_prose',
 		'invisio_section',
 	);
@@ -61,6 +67,8 @@ function invisio_reassemble_enclosing_shortcodes( $content ) {
 		'invisio_team_member',
 		'invisio_contact_channels',
 		'invisio_contact_grid',
+		'invisio_brochure_grid',
+		'invisio_article_grid',
 		'invisio_prose',
 	);
 
@@ -958,6 +966,235 @@ function invisio_sc_contact_card( $atts, $content = null ) {
 	return $html;
 }
 add_shortcode( 'invisio_contact_card', 'invisio_sc_contact_card' );
+
+/**
+ * [invisio_resources]…[/invisio_resources]
+ * Outer surface band for Resources.html layout.
+ *
+ * @param array       $atts    Attributes.
+ * @param string|null $content Nested resource shortcodes.
+ * @return string
+ */
+function invisio_sc_resources( $atts, $content = null ) {
+	$inner = invisio_do_nested_shortcodes( (string) $content );
+	$inner = preg_replace( '#<p>\s*(?:&nbsp;)?\s*</p>#i', '', $inner );
+	return '<section class="surface-dim resources-main"><div class="wrap">' . $inner . '</div></section>';
+}
+add_shortcode( 'invisio_resources', 'invisio_sc_resources' );
+
+/**
+ * [invisio_brochure_grid title="Brochures" id="brochures"]
+ *   [invisio_brochure ...]
+ * [/invisio_brochure_grid]
+ *
+ * @param array       $atts    Attributes.
+ * @param string|null $content Nested brochure shortcodes.
+ * @return string
+ */
+function invisio_sc_brochure_grid( $atts, $content = null ) {
+	$atts = shortcode_atts(
+		array(
+			'title' => 'Brochures',
+			'id'    => 'brochures',
+		),
+		$atts,
+		'invisio_brochure_grid'
+	);
+
+	$GLOBALS['invisio_building_brochure_grid'] = true;
+	$GLOBALS['invisio_brochure_items']         = array();
+	invisio_do_nested_shortcodes( (string) $content );
+	$items = isset( $GLOBALS['invisio_brochure_items'] ) ? (array) $GLOBALS['invisio_brochure_items'] : array();
+	$GLOBALS['invisio_building_brochure_grid'] = false;
+	unset( $GLOBALS['invisio_brochure_items'] );
+
+	$id_attr = $atts['id'] ? ' id="' . esc_attr( $atts['id'] ) . '"' : '';
+
+	return '<div class="resources-section"' . $id_attr . '>' .
+		'<h2 class="resources-section-title">' . esc_html( $atts['title'] ) . '</h2>' .
+		'<div class="brochure-grid">' . implode( '', $items ) . '</div>' .
+		'</div>';
+}
+add_shortcode( 'invisio_brochure_grid', 'invisio_sc_brochure_grid' );
+
+/**
+ * [invisio_brochure title="Introducing Invisio" image="1579" url="https://..."]
+ *
+ * @param array $atts Attributes.
+ * @return string
+ */
+function invisio_sc_brochure( $atts ) {
+	$atts = shortcode_atts(
+		array(
+			'title' => '',
+			'image' => '',
+			'url'   => '#',
+		),
+		$atts,
+		'invisio_brochure'
+	);
+
+	$img = invisio_team_image_url( $atts['image'] );
+	$url = $atts['url'] ? $atts['url'] : '#';
+
+	ob_start();
+	?>
+	<a class="brochure-item" href="<?php echo esc_url( $url ); ?>"<?php echo ( $url && '#' !== $url ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+		<?php if ( $img ) : ?>
+			<img class="brochure-cover" src="<?php echo esc_url( $img ); ?>" alt="" width="180" height="240" loading="lazy">
+		<?php endif; ?>
+		<span class="brochure-title"><?php echo esc_html( $atts['title'] ); ?></span>
+	</a>
+	<?php
+	$html = trim( ob_get_clean() );
+
+	if ( ! empty( $GLOBALS['invisio_building_brochure_grid'] ) ) {
+		$GLOBALS['invisio_brochure_items'][] = $html;
+		return '';
+	}
+	return $html;
+}
+add_shortcode( 'invisio_brochure', 'invisio_sc_brochure' );
+
+/**
+ * [invisio_article_grid title="Articles" id="articles"]
+ *   [invisio_article ...]
+ * [/invisio_article_grid]
+ *
+ * @param array       $atts    Attributes.
+ * @param string|null $content Nested article shortcodes.
+ * @return string
+ */
+function invisio_sc_article_grid( $atts, $content = null ) {
+	$atts = shortcode_atts(
+		array(
+			'title' => 'Articles',
+			'id'    => 'articles',
+		),
+		$atts,
+		'invisio_article_grid'
+	);
+
+	$GLOBALS['invisio_building_article_grid'] = true;
+	$GLOBALS['invisio_article_items']         = array();
+	invisio_do_nested_shortcodes( (string) $content );
+	$items = isset( $GLOBALS['invisio_article_items'] ) ? (array) $GLOBALS['invisio_article_items'] : array();
+	$GLOBALS['invisio_building_article_grid'] = false;
+	unset( $GLOBALS['invisio_article_items'] );
+
+	$id_attr = $atts['id'] ? ' id="' . esc_attr( $atts['id'] ) . '"' : '';
+
+	return '<div class="resources-section"' . $id_attr . '>' .
+		'<h2 class="resources-section-title">' . esc_html( $atts['title'] ) . '</h2>' .
+		'<div class="article-grid">' . implode( '', $items ) . '</div>' .
+		'</div>';
+}
+add_shortcode( 'invisio_article_grid', 'invisio_sc_article_grid' );
+
+/**
+ * [invisio_article title="..." image="1564" url="..." author="Louise McNamara" foot="Full foot link text"]
+ *
+ * @param array $atts Attributes.
+ * @return string
+ */
+function invisio_sc_article( $atts ) {
+	$atts = shortcode_atts(
+		array(
+			'title'  => '',
+			'image'  => '',
+			'url'    => '#',
+			'author' => '',
+			'foot'   => '',
+			'excerpt'=> '',
+		),
+		$atts,
+		'invisio_article'
+	);
+
+	$img  = invisio_team_image_url( $atts['image'] );
+	$url  = $atts['url'] ? $atts['url'] : '#';
+	$foot = $atts['foot'] ? $atts['foot'] : $atts['title'];
+	if ( $atts['author'] && false === stripos( $foot, $atts['author'] ) ) {
+		$foot = $atts['title'] . ' by ' . $atts['author'];
+	}
+
+	$author_img = '';
+	if ( $atts['author'] ) {
+		$author_img = 'https://ui-avatars.com/api/?name=' . rawurlencode( $atts['author'] ) . '&background=f79321&color=fff&size=64';
+	}
+
+	ob_start();
+	?>
+	<article class="resource-article">
+		<a class="resource-article-card" href="<?php echo esc_url( $url ); ?>"<?php echo ( $url && '#' !== $url ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+			<?php if ( $img ) : ?>
+				<img class="resource-article-img" src="<?php echo esc_url( $img ); ?>" alt="" width="400" height="225" loading="lazy">
+			<?php endif; ?>
+			<div class="resource-article-banner">
+				<span class="resource-article-label"><?php esc_html_e( 'Article', 'invisio' ); ?></span>
+				<h3 class="resource-article-heading"><?php echo esc_html( $atts['title'] ); ?></h3>
+			</div>
+			<div class="resource-article-body">
+				<?php if ( $atts['author'] ) : ?>
+					<div class="resource-article-author">
+						<?php if ( $author_img ) : ?>
+							<img src="<?php echo esc_url( $author_img ); ?>" alt="" width="40" height="40" loading="lazy">
+						<?php endif; ?>
+						<span><?php echo esc_html( $atts['author'] ); ?></span>
+					</div>
+				<?php endif; ?>
+				<?php if ( $atts['excerpt'] ) : ?>
+					<p class="resource-article-excerpt"><?php echo esc_html( $atts['excerpt'] ); ?></p>
+				<?php endif; ?>
+			</div>
+		</a>
+		<p class="resource-article-foot"><a href="<?php echo esc_url( $url ); ?>"<?php echo ( $url && '#' !== $url ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $foot ); ?></a></p>
+	</article>
+	<?php
+	$html = trim( ob_get_clean() );
+
+	if ( ! empty( $GLOBALS['invisio_building_article_grid'] ) ) {
+		$GLOBALS['invisio_article_items'][] = $html;
+		return '';
+	}
+	return $html;
+}
+add_shortcode( 'invisio_article', 'invisio_sc_article' );
+
+/**
+ * [invisio_resources_notice]
+ * Copyright / reuse notice under the grids.
+ *
+ * @param array       $atts    Attributes.
+ * @param string|null $content Optional custom notice (paragraphs with ||).
+ * @return string
+ */
+function invisio_sc_resources_notice( $atts, $content = null ) {
+	$raw = trim( (string) $content );
+	if ( '' === $raw ) {
+		$paras = array(
+			'This content is copyright of Invisio Limited - © Invisio Limited. All rights reserved.',
+			'Any redistribution or reproduction of part or all of the contents in any form is prohibited other than printing or downloading extracts for personal and non-commercial use, or copying to individual third parties for their personal use if you acknowledge the website as the source.',
+			'You may not, except with our express written permission, distribute or commercially exploit the content, or transmit or store it in any other website or electronic retrieval system.',
+		);
+	} else {
+		$paras = array_filter( array_map( 'trim', preg_split( '/\s*\|\|\s*/', wp_strip_all_tags( invisio_unescape_editor_html( $raw ) ) ) ) );
+	}
+
+	ob_start();
+	?>
+	<aside class="resources-notice" aria-label="<?php esc_attr_e( 'Copyright notice', 'invisio' ); ?>">
+		<span class="material-symbols-rounded resources-notice-icon" aria-hidden="true">info</span>
+		<div>
+			<?php foreach ( $paras as $i => $para ) : ?>
+				<p><?php echo 0 === $i ? '<strong>' . esc_html__( 'Please note:', 'invisio' ) . '</strong> ' : ''; ?><?php echo esc_html( $para ); ?></p>
+			<?php endforeach; ?>
+		</div>
+	</aside>
+	<?php
+	return trim( ob_get_clean() );
+}
+add_shortcode( 'invisio_resources_notice', 'invisio_sc_resources_notice' );
 
 /**
  * [invisio_prose]Freeform paragraphs / lists[/invisio_prose]
