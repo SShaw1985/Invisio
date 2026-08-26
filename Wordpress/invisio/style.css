@@ -1,0 +1,71 @@
+<?php
+/*
+Theme Name: Invisio
+Theme URI: https://invisio.ie
+Author: Invisio
+Description: Custom WordPress theme converted from the Invisio static site design. Includes homepage layout and page templates for Contact, Team, Clients, Resources, and service pages.
+Version: 1.4.5
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: invisio
+Tags: custom-menu, custom-logo, featured-images, theme-options
+
+Main styles are loaded from assets/css/invisio.css via functions.php.
+*/
+
+/* WordPress editor / content helpers */
+.alignwide { max-width: var(--max, 1200px); }
+.wp-caption { max-width: 100%; }
+.invisio-home-content > .wp-block-shortcode,
+.invisio-page-content > .wp-block-shortcode,
+.invisio-home-content > p:empty,
+.invisio-page-content > p:empty {
+  margin: 0;
+}
+.invisio-home-content > p:has(> .wp-block-shortcode),
+.invisio-page-content > p:has(> .wp-block-shortcode),
+.invisio-home-content > p:empty,
+.invisio-page-content > p:empty {
+  display: contents;
+}
+.invisio-feature-body > p {
+  margin: 0 0 12px;
+}
+.invisio-feature-body > p:last-child {
+  margin-bottom: 16px;
+}
+
+/* Constrain shortcode output when [invisio_band] nesting is broken by the editor */
+.invisio-constrain,
+.invisio-page-content > .section-header,
+.invisio-page-content > .philosophy-methodology-card,
+.invisio-page-content > .card,
+.invisio-page-content > .goals-grid,
+.invisio-page-content > .page-prose {
+  width: min(var(--max, 1200px), 92vw);
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+.invisio-page-content > .section-header {
+  margin-top: 32px;
+}
+.wrap .invisio-constrain {
+  width: 100%;
+}
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
