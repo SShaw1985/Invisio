@@ -29,6 +29,10 @@ function invisio_component_tags() {
 		'invisio_goal',
 		'invisio_page_cta',
 		'invisio_page_links',
+		'invisio_team_open',
+		'invisio_team_close',
+		'invisio_team_member',
+		'invisio_contact_channels',
 		'invisio_prose',
 		'invisio_section',
 	);
@@ -49,6 +53,9 @@ function invisio_reassemble_enclosing_shortcodes( $content ) {
 		'invisio_goals',
 		'invisio_goal',
 		'invisio_page_cta',
+		'invisio_page_links',
+		'invisio_team_member',
+		'invisio_contact_channels',
 		'invisio_prose',
 	);
 
@@ -125,6 +132,7 @@ function invisio_expand_shortcodes_early( $content ) {
 
 	global $shortcode_tags;
 	$all = $shortcode_tags;
+	$GLOBALS['invisio_all_shortcode_tags'] = $all;
 	$shortcode_tags = array();
 	foreach ( $all as $tag => $callback ) {
 		if ( 0 === strpos( $tag, 'invisio_' ) ) {
@@ -133,6 +141,7 @@ function invisio_expand_shortcodes_early( $content ) {
 	}
 	$content = do_shortcode( $content );
 	$shortcode_tags = $all;
+	unset( $GLOBALS['invisio_all_shortcode_tags'] );
 
 	return $content;
 }
@@ -579,6 +588,248 @@ function invisio_sc_page_links( $atts ) {
 	return trim( ob_get_clean() );
 }
 add_shortcode( 'invisio_page_links', 'invisio_sc_page_links' );
+
+/**
+ * Resolve a team photo from attachment ID, absolute URL, or theme image filename.
+ *
+ * @param string $image Attribute value.
+ * @return string URL or empty.
+ */
+function invisio_team_image_url( $image ) {
+	$image = trim( (string) $image );
+	if ( '' === $image ) {
+		return '';
+	}
+	if ( ctype_digit( $image ) ) {
+		$url = wp_get_attachment_image_url( (int) $image, 'medium_large' );
+		return $url ? $url : '';
+	}
+	if ( preg_match( '#^(https?:)?//#i', $image ) || 0 === strpos( $image, '/' ) ) {
+		return $image;
+	}
+	return invisio_img( $image );
+}
+
+/**
+ * [invisio_team_open]
+ * Opens the Team.html profile list band. Pair with [invisio_team_close].
+ */
+function invisio_sc_team_open() {
+	return '<section class="surface-dim team-profiles" id="team"><div class="wrap team-profiles-list">';
+}
+add_shortcode( 'invisio_team_open', 'invisio_sc_team_open' );
+
+/**
+ * [invisio_team_close]
+ */
+function invisio_sc_team_close() {
+	return '</div></section>';
+}
+add_shortcode( 'invisio_team_close', 'invisio_sc_team_close' );
+
+/**
+ * [invisio_team_member name="..." role="..." image="762" email="..." phone="..." linkedin="..."]Bio para one.||Bio para two.[/invisio_team_member]
+ *
+ * image= accepts a Media Library attachment ID, full URL, or theme filename under assets/images/.
+ * Prefer Text tab. Separate bio paragraphs with || .
+ */
+function invisio_sc_team_member( $atts, $content = null ) {
+	$atts = shortcode_atts(
+		array(
+			'name'     => '',
+			'role'     => '',
+			'image'    => '',
+			'email'    => '',
+			'phone'    => '',
+			'linkedin' => '',
+			'text'     => '',
+		),
+		$atts,
+		'invisio_team_member'
+	);
+
+	$name = $atts['name'];
+	$role = $atts['role'];
+	$img  = invisio_team_image_url( $atts['image'] );
+	if ( ! $img && $name ) {
+		$img = 'https://ui-avatars.com/api/?name=' . rawurlencode( $name ) . '&background=f79321&color=fff&size=240';
+	}
+
+	$raw = trim( (string) $content );
+	if ( '' === $raw ) {
+		$raw = $atts['text'];
+	}
+	$raw = trim( html_entity_decode( $raw, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	$raw = preg_replace( '#</?p[^>]*>#i', '||', $raw );
+	$raw = wp_strip_all_tags( $raw );
+	$paras = array_values(
+		array_filter(
+			array_map( 'trim', preg_split( '/\s*\|\|\s*/', $raw ) )
+		)
+	);
+
+	$email    = $atts['email'] ? $atts['email'] : '';
+	$phone    = $atts['phone'] ? $atts['phone'] : '';
+	$linkedin = $atts['linkedin'] ? $atts['linkedin'] : '';
+	$has_social = ( $email || $phone || $linkedin );
+
+	ob_start();
+	?>
+	<article class="team-profile">
+		<div class="team-profile-media">
+			<?php if ( $img ) : ?>
+				<img class="team-profile-photo" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $name ); ?>" width="120" height="120" loading="lazy">
+			<?php endif; ?>
+			<?php if ( $has_social ) : ?>
+				<div class="team-profile-social">
+					<?php if ( $linkedin ) : ?>
+						<a href="<?php echo esc_url( $linkedin ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: person name */ __( '%s on LinkedIn', 'invisio' ), $name ) ); ?>"><span class="material-symbols-rounded">link</span></a>
+					<?php endif; ?>
+					<?php if ( $phone ) : ?>
+						<a href="<?php echo esc_url( 'tel:' . preg_replace( '/\s+/', '', $phone ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: person name */ __( 'Call %s', 'invisio' ), $name ) ); ?>"><span class="material-symbols-rounded">call</span></a>
+					<?php endif; ?>
+					<?php if ( $email ) : ?>
+						<a href="<?php echo esc_url( 'mailto:' . $email ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: person name */ __( 'Email %s', 'invisio' ), $name ) ); ?>"><span class="material-symbols-rounded">mail</span></a>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+		<div class="team-profile-body">
+			<h2 class="team-profile-heading">
+				<?php if ( $name ) : ?><span class="name"><?php echo esc_html( $name ); ?></span><?php endif; ?>
+				<?php if ( $name && $role ) : ?><span class="sep">|</span><?php endif; ?>
+				<?php if ( $role ) : ?><span class="role"><?php echo esc_html( $role ); ?></span><?php endif; ?>
+			</h2>
+			<?php if ( $paras ) : ?>
+				<div class="team-profile-bio">
+					<?php foreach ( $paras as $para ) : ?>
+						<p><?php echo esc_html( $para ); ?></p>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</article>
+	<?php
+	return trim( ob_get_clean() );
+}
+add_shortcode( 'invisio_team_member', 'invisio_sc_team_member' );
+
+/**
+ * [invisio_contact_channels]
+ *   [contact-form-7 id="c8f1f2f" title="Contact Us Page"]
+ * [/invisio_contact_channels]
+ *
+ * Three contact cards (call / chat / form). Inner shortcode replaces the starter form.
+ *
+ * @param array       $atts    Attributes.
+ * @param string|null $content Nested form shortcode.
+ * @return string
+ */
+function invisio_sc_contact_channels( $atts, $content = null ) {
+	$atts = shortcode_atts(
+		array(
+			'cf7' => '', // Optional: CF7 form id only, e.g. cf7="c8f1f2f"
+		),
+		$atts,
+		'invisio_contact_channels'
+	);
+
+	$form = trim( (string) $content );
+	$form = shortcode_unautop( $form );
+	$form = trim( $form );
+
+	if ( '' === $form && $atts['cf7'] ) {
+		$form = '[contact-form-7 id="' . esc_attr( $atts['cf7'] ) . '"]';
+	}
+
+	if ( $form ) {
+		global $shortcode_tags;
+		$prev = $shortcode_tags;
+		if ( ! empty( $GLOBALS['invisio_all_shortcode_tags'] ) && is_array( $GLOBALS['invisio_all_shortcode_tags'] ) ) {
+			$shortcode_tags = $GLOBALS['invisio_all_shortcode_tags'];
+		}
+		$form_html = do_shortcode( $form );
+		$shortcode_tags = $prev;
+	} else {
+		ob_start();
+		?>
+		<form class="contact-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+			<input type="hidden" name="action" value="invisio_contact">
+			<?php wp_nonce_field( 'invisio_contact', 'invisio_contact_nonce' ); ?>
+			<div class="form-row">
+				<div class="field">
+					<label for="first-name"><?php esc_html_e( 'First name', 'invisio' ); ?></label>
+					<input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+				</div>
+				<div class="field">
+					<label for="last-name"><?php esc_html_e( 'Last name', 'invisio' ); ?></label>
+					<input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+				</div>
+			</div>
+			<div class="field">
+				<label for="work-email"><?php esc_html_e( 'Work email', 'invisio' ); ?></label>
+				<input type="email" id="work-email" name="work_email" autocomplete="email" required>
+			</div>
+			<div class="field">
+				<label for="company-name"><?php esc_html_e( 'Company name', 'invisio' ); ?></label>
+				<input type="text" id="company-name" name="company_name" autocomplete="organization">
+			</div>
+			<div class="field">
+				<label for="help-message"><?php esc_html_e( 'How can we help?', 'invisio' ); ?></label>
+				<textarea id="help-message" name="help_message" required></textarea>
+			</div>
+			<div class="field">
+				<label for="hear-about"><?php esc_html_e( 'How did you hear about us?', 'invisio' ); ?></label>
+				<textarea id="hear-about" name="hear_about"></textarea>
+			</div>
+			<button type="submit" class="btn btn-filled">
+				<?php esc_html_e( 'Submit', 'invisio' ); ?>
+				<span class="material-symbols-rounded" style="font-size: 20px;">arrow_forward</span>
+			</button>
+		</form>
+		<?php
+		$form_html = ob_get_clean();
+	}
+
+	ob_start();
+	?>
+	<section id="contact-channels">
+		<div class="wrap contact-grid">
+			<article class="card contact-card">
+				<div class="card-content">
+					<h2 class="title-large"><?php esc_html_e( 'Call us now!', 'invisio' ); ?></h2>
+					<ul class="tel-list">
+						<li><a href="tel:+35345900810">+353 45 900810</a></li>
+						<li><a href="tel:+35345900812">+353 45 900812</a></li>
+					</ul>
+				</div>
+			</article>
+
+			<article class="card contact-card" id="chat">
+				<div class="card-content">
+					<h2 class="title-large"><?php esc_html_e( 'Chat with us', 'invisio' ); ?></h2>
+					<p class="body-medium">
+						<?php esc_html_e( 'Just drop us a message in the Live Chat. This can be found under the Help button, in the bottom-right corner of every page.', 'invisio' ); ?>
+					</p>
+					<p class="body-medium">
+						<?php esc_html_e( "We'll reply right away if a member of our team is available. Otherwise we'll respond shortly after we get your message.", 'invisio' ); ?>
+					</p>
+				</div>
+			</article>
+
+			<article class="card contact-card" id="contact-form">
+				<div class="card-content">
+					<h2 class="title-large"><?php esc_html_e( 'Schedule a call', 'invisio' ); ?></h2>
+					<p class="body-medium"><?php esc_html_e( 'Get in touch with a member of our team by filling in the contact form below.', 'invisio' ); ?></p>
+					<?php echo $form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</div>
+			</article>
+		</div>
+	</section>
+	<?php
+	return trim( ob_get_clean() );
+}
+add_shortcode( 'invisio_contact_channels', 'invisio_sc_contact_channels' );
 
 /**
  * [invisio_prose]Freeform paragraphs / lists[/invisio_prose]
