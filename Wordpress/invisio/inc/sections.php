@@ -187,6 +187,7 @@ function invisio_render_home_section( $name ) {
 
 /**
  * Shortcode: [invisio_section name="page-hero"]
+ * Contact form: [invisio_section name="contact-channels" cf7="c8f1f2f"]
  *
  * @param array $atts Attributes.
  * @return string
@@ -195,14 +196,92 @@ function invisio_section_shortcode( $atts ) {
 	$atts = shortcode_atts(
 		array(
 			'name' => '',
+			'cf7'  => '',
 		),
 		$atts,
 		'invisio_section'
 	);
 
+	if ( $atts['cf7'] ) {
+		$GLOBALS['invisio_contact_cf7_id'] = sanitize_text_field( $atts['cf7'] );
+	}
+
 	return invisio_render_section( $atts['name'] );
 }
 add_shortcode( 'invisio_section', 'invisio_section_shortcode' );
+
+/**
+ * HTML for the contact page form (CF7 when configured, otherwise a starter form).
+ *
+ * Set via [invisio_section name="contact-channels" cf7="c8f1f2f"],
+ * [invisio_contact_channels cf7="c8f1f2f"], or the invisio_contact_cf7_id filter.
+ *
+ * @return string
+ */
+function invisio_get_contact_form_html() {
+	if ( ! empty( $GLOBALS['invisio_contact_form_html'] ) ) {
+		return (string) $GLOBALS['invisio_contact_form_html'];
+	}
+
+	$cf7_id = '';
+	if ( ! empty( $GLOBALS['invisio_contact_cf7_id'] ) ) {
+		$cf7_id = (string) $GLOBALS['invisio_contact_cf7_id'];
+	}
+	$cf7_id = apply_filters( 'invisio_contact_cf7_id', $cf7_id );
+	$cf7_id = sanitize_text_field( $cf7_id );
+
+	if ( $cf7_id && shortcode_exists( 'contact-form-7' ) ) {
+		global $shortcode_tags;
+		$prev = $shortcode_tags;
+		if ( ! empty( $GLOBALS['invisio_all_shortcode_tags'] ) && is_array( $GLOBALS['invisio_all_shortcode_tags'] ) ) {
+			$shortcode_tags = $GLOBALS['invisio_all_shortcode_tags'];
+		}
+		$html = do_shortcode( '[contact-form-7 id="' . esc_attr( $cf7_id ) . '"]' );
+		$shortcode_tags = $prev;
+		if ( $html && false === strpos( $html, '[contact-form-7' ) ) {
+			return $html;
+		}
+	}
+
+	ob_start();
+	?>
+	<form class="contact-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+		<input type="hidden" name="action" value="invisio_contact">
+		<?php wp_nonce_field( 'invisio_contact', 'invisio_contact_nonce' ); ?>
+		<div class="form-row">
+			<div class="field">
+				<label for="first-name"><?php esc_html_e( 'First name', 'invisio' ); ?></label>
+				<input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+			</div>
+			<div class="field">
+				<label for="last-name"><?php esc_html_e( 'Last name', 'invisio' ); ?></label>
+				<input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+			</div>
+		</div>
+		<div class="field">
+			<label for="work-email"><?php esc_html_e( 'Work email', 'invisio' ); ?></label>
+			<input type="email" id="work-email" name="work_email" autocomplete="email" required>
+		</div>
+		<div class="field">
+			<label for="company-name"><?php esc_html_e( 'Company name', 'invisio' ); ?></label>
+			<input type="text" id="company-name" name="company_name" autocomplete="organization">
+		</div>
+		<div class="field">
+			<label for="help-message"><?php esc_html_e( 'How can we help?', 'invisio' ); ?></label>
+			<textarea id="help-message" name="help_message" required></textarea>
+		</div>
+		<div class="field">
+			<label for="hear-about"><?php esc_html_e( 'How did you hear about us?', 'invisio' ); ?></label>
+			<textarea id="hear-about" name="hear_about"></textarea>
+		</div>
+		<button type="submit" class="btn btn-filled">
+			<?php esc_html_e( 'Submit', 'invisio' ); ?>
+			<span class="material-symbols-rounded" style="font-size: 20px;">arrow_forward</span>
+		</button>
+	</form>
+	<?php
+	return trim( ob_get_clean() );
+}
 
 /**
  * Alias shortcodes for home keys: [invisio_hero], etc.

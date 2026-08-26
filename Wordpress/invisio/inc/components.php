@@ -715,119 +715,44 @@ function invisio_sc_team_member( $atts, $content = null ) {
 add_shortcode( 'invisio_team_member', 'invisio_sc_team_member' );
 
 /**
- * [invisio_contact_channels]
- *   [contact-form-7 id="c8f1f2f" title="Contact Us Page"]
- * [/invisio_contact_channels]
- *
- * Three contact cards (call / chat / form). Inner shortcode replaces the starter form.
+ * [invisio_contact_channels cf7="c8f1f2f"]
+ * Three contact cards (call / chat / form). Pass your Contact Form 7 id via cf7=.
  *
  * @param array       $atts    Attributes.
- * @param string|null $content Nested form shortcode.
+ * @param string|null $content Optional nested form shortcode (prefer cf7= attribute).
  * @return string
  */
 function invisio_sc_contact_channels( $atts, $content = null ) {
 	$atts = shortcode_atts(
 		array(
-			'cf7' => '', // Optional: CF7 form id only, e.g. cf7="c8f1f2f"
+			'cf7' => '',
 		),
 		$atts,
 		'invisio_contact_channels'
 	);
 
-	$form = trim( (string) $content );
-	$form = shortcode_unautop( $form );
-	$form = trim( $form );
-
-	if ( '' === $form && $atts['cf7'] ) {
-		$form = '[contact-form-7 id="' . esc_attr( $atts['cf7'] ) . '"]';
+	if ( $atts['cf7'] ) {
+		$GLOBALS['invisio_contact_cf7_id'] = sanitize_text_field( $atts['cf7'] );
 	}
 
-	if ( $form ) {
+	$form = trim( shortcode_unautop( (string) $content ) );
+	if ( $form && preg_match( '/\[contact-form-7\b/i', $form ) ) {
 		global $shortcode_tags;
 		$prev = $shortcode_tags;
 		if ( ! empty( $GLOBALS['invisio_all_shortcode_tags'] ) && is_array( $GLOBALS['invisio_all_shortcode_tags'] ) ) {
 			$shortcode_tags = $GLOBALS['invisio_all_shortcode_tags'];
 		}
-		$form_html = do_shortcode( $form );
+		$GLOBALS['invisio_contact_form_html'] = do_shortcode( $form );
 		$shortcode_tags = $prev;
-	} else {
-		ob_start();
-		?>
-		<form class="contact-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
-			<input type="hidden" name="action" value="invisio_contact">
-			<?php wp_nonce_field( 'invisio_contact', 'invisio_contact_nonce' ); ?>
-			<div class="form-row">
-				<div class="field">
-					<label for="first-name"><?php esc_html_e( 'First name', 'invisio' ); ?></label>
-					<input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
-				</div>
-				<div class="field">
-					<label for="last-name"><?php esc_html_e( 'Last name', 'invisio' ); ?></label>
-					<input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
-				</div>
-			</div>
-			<div class="field">
-				<label for="work-email"><?php esc_html_e( 'Work email', 'invisio' ); ?></label>
-				<input type="email" id="work-email" name="work_email" autocomplete="email" required>
-			</div>
-			<div class="field">
-				<label for="company-name"><?php esc_html_e( 'Company name', 'invisio' ); ?></label>
-				<input type="text" id="company-name" name="company_name" autocomplete="organization">
-			</div>
-			<div class="field">
-				<label for="help-message"><?php esc_html_e( 'How can we help?', 'invisio' ); ?></label>
-				<textarea id="help-message" name="help_message" required></textarea>
-			</div>
-			<div class="field">
-				<label for="hear-about"><?php esc_html_e( 'How did you hear about us?', 'invisio' ); ?></label>
-				<textarea id="hear-about" name="hear_about"></textarea>
-			</div>
-			<button type="submit" class="btn btn-filled">
-				<?php esc_html_e( 'Submit', 'invisio' ); ?>
-				<span class="material-symbols-rounded" style="font-size: 20px;">arrow_forward</span>
-			</button>
-		</form>
-		<?php
-		$form_html = ob_get_clean();
 	}
 
 	ob_start();
-	?>
-	<section id="contact-channels">
-		<div class="wrap contact-grid">
-			<article class="card contact-card">
-				<div class="card-content">
-					<h2 class="title-large"><?php esc_html_e( 'Call us now!', 'invisio' ); ?></h2>
-					<ul class="tel-list">
-						<li><a href="tel:+35345900810">+353 45 900810</a></li>
-						<li><a href="tel:+35345900812">+353 45 900812</a></li>
-					</ul>
-				</div>
-			</article>
+	get_template_part( 'template-parts/sections/section', 'contact-channels' );
+	$html = trim( ob_get_clean() );
 
-			<article class="card contact-card" id="chat">
-				<div class="card-content">
-					<h2 class="title-large"><?php esc_html_e( 'Chat with us', 'invisio' ); ?></h2>
-					<p class="body-medium">
-						<?php esc_html_e( 'Just drop us a message in the Live Chat. This can be found under the Help button, in the bottom-right corner of every page.', 'invisio' ); ?>
-					</p>
-					<p class="body-medium">
-						<?php esc_html_e( "We'll reply right away if a member of our team is available. Otherwise we'll respond shortly after we get your message.", 'invisio' ); ?>
-					</p>
-				</div>
-			</article>
+	unset( $GLOBALS['invisio_contact_form_html'], $GLOBALS['invisio_contact_cf7_id'] );
 
-			<article class="card contact-card" id="contact-form">
-				<div class="card-content">
-					<h2 class="title-large"><?php esc_html_e( 'Schedule a call', 'invisio' ); ?></h2>
-					<p class="body-medium"><?php esc_html_e( 'Get in touch with a member of our team by filling in the contact form below.', 'invisio' ); ?></p>
-					<?php echo $form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				</div>
-			</article>
-		</div>
-	</section>
-	<?php
-	return trim( ob_get_clean() );
+	return $html;
 }
 add_shortcode( 'invisio_contact_channels', 'invisio_sc_contact_channels' );
 
