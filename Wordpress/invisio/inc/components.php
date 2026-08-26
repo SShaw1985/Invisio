@@ -167,6 +167,31 @@ function invisio_strip_empty_autop_paragraphs( $content ) {
 add_filter( 'the_content', 'invisio_strip_empty_autop_paragraphs', 12 );
 
 /**
+ * If contact cards leaked outside the grid, wrap consecutive orphans into a grid.
+ *
+ * @param string $content Post content.
+ * @return string
+ */
+function invisio_wrap_orphan_contact_cards( $content ) {
+	if ( false === strpos( $content, 'contact-card' ) ) {
+		return $content;
+	}
+	// Already have cards inside a grid — nothing to do.
+	if ( preg_match( '/class="[^"]*contact-grid[^"]*"[^>]*>\s*<article class="card contact-card/i', $content ) ) {
+		return $content;
+	}
+
+	return preg_replace_callback(
+		'#(?:<article class="card contact-card\b[^>]*>.*?</article>\s*){2,}#is',
+		static function ( $m ) {
+			return '<section id="contact-channels" class="contact-channels"><div class="wrap contact-grid">' . trim( $m[0] ) . '</div></section>';
+		},
+		$content
+	);
+}
+add_filter( 'the_content', 'invisio_wrap_orphan_contact_cards', 14 );
+
+/**
  * Parse chips attribute or CSV content into chip HTML.
  *
  * @param string $csv Comma-separated labels.
@@ -807,19 +832,25 @@ function invisio_do_nested_shortcodes( $content ) {
  *   [invisio_contact_card ...]
  * [/invisio_contact_grid]
  *
- * Keeps all cards inside the 3-column grid (avoids open/close being closed early).
+ * Collects nested cards into the grid so they cannot render as full-width stacked siblings.
  *
  * @param array       $atts    Attributes.
  * @param string|null $content Nested card shortcodes.
  * @return string
  */
 function invisio_sc_contact_grid( $atts, $content = null ) {
+	$GLOBALS['invisio_building_contact_grid'] = true;
+	$GLOBALS['invisio_contact_grid_items']    = array();
+
 	$inner = trim( (string) $content );
 	$inner = shortcode_unautop( $inner );
-	// Expand nested Invisio cards (and CF7 if present) while full tag list is available.
-	$inner = invisio_do_nested_shortcodes( $inner );
+	invisio_do_nested_shortcodes( $inner );
 
-	return '<section id="contact-channels"><div class="wrap contact-grid">' . $inner . '</div></section>';
+	$items = isset( $GLOBALS['invisio_contact_grid_items'] ) ? (array) $GLOBALS['invisio_contact_grid_items'] : array();
+	$GLOBALS['invisio_building_contact_grid'] = false;
+	unset( $GLOBALS['invisio_contact_grid_items'] );
+
+	return '<section id="contact-channels" class="contact-channels"><div class="wrap contact-grid">' . implode( '', $items ) . '</div></section>';
 }
 add_shortcode( 'invisio_contact_grid', 'invisio_sc_contact_grid' );
 
@@ -913,7 +944,18 @@ function invisio_sc_contact_card( $atts, $content = null ) {
 	?>
 	<article class="card contact-card"<?php echo $id_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><div class="card-content"><?php if ( $atts['title'] ) : ?><h2 class="title-large"><?php echo esc_html( $atts['title'] ); ?></h2><?php endif; ?><?php echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div></article>
 	<?php
-	return trim( ob_get_clean() );
+	$html = trim( ob_get_clean() );
+
+	// When building [invisio_contact_grid], collect cards and output nothing here.
+	if ( ! empty( $GLOBALS['invisio_building_contact_grid'] ) ) {
+		if ( ! isset( $GLOBALS['invisio_contact_grid_items'] ) || ! is_array( $GLOBALS['invisio_contact_grid_items'] ) ) {
+			$GLOBALS['invisio_contact_grid_items'] = array();
+		}
+		$GLOBALS['invisio_contact_grid_items'][] = $html;
+		return '';
+	}
+
+	return $html;
 }
 add_shortcode( 'invisio_contact_card', 'invisio_sc_contact_card' );
 

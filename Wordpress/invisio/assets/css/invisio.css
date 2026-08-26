@@ -1139,16 +1139,31 @@ footer {
   .clients-set[aria-hidden="true"] { display: none; }
 }
 
-/* Contact page */
+/* Contact page — force 3 columns; ignore empty autop paragraphs inside the grid */
+.contact-channels {
+  padding: 48px 0;
+}
 .contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.35fr;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr) !important;
   gap: 16px;
   align-items: stretch;
 }
+.contact-grid > p,
+.contact-grid > br,
+.contact-grid > .wp-block-shortcode {
+  display: none !important;
+}
+.contact-grid > .contact-card {
+  width: auto !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-width: 0;
+}
 @media (max-width: 900px) {
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
   .contact-form .form-row {
     grid-template-columns: 1fr;

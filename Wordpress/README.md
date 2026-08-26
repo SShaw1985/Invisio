@@ -76,7 +76,7 @@ You can mix shared sections across page types (e.g. put `clients-quotes` on a se
 
 ## Editable layout components (recommended)
 
-Paste into the page **Text** tab (Classic Editor). Theme version **1.5.4** expands these shortcodes before `wpautop` so the Visual editor is less likely to break them.
+Paste into the page **Text** tab (Classic Editor). Theme version **1.5.5** expands these shortcodes before `wpautop` so the Visual editor is less likely to break them.
 
 | Shortcode | Purpose |
 |---|---|
