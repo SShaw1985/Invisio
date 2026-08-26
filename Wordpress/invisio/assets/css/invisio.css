@@ -67,6 +67,31 @@ body {
 
 .wrap { width: min(var(--max), 92vw); margin: 0 auto; }
 
+/* Page shortcodes: keep every block on the content column even if .wrap is closed early */
+.invisio-constrain,
+.invisio-page-content .section-header,
+.invisio-page-content .philosophy-methodology-card,
+.invisio-page-content .goals-grid,
+.invisio-page-content .page-prose,
+.invisio-page-content .insights-links,
+section.page-content > .section-header,
+section.page-content > .philosophy-methodology-card,
+section.page-content > .goals-grid,
+section.page-content > .page-prose,
+section.page-content > .insights-links,
+section.page-content > .invisio-constrain,
+section.page-content > .card,
+section.page-content > *:not(.wrap):not(script):not(style) {
+  width: min(var(--max), 92vw);
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+section.page-content > .wrap {
+  width: min(var(--max), 92vw);
+}
+
 /* M3 Typography */
 .display-large,
 .display,
@@ -673,6 +698,11 @@ section { padding: 64px 0; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+  width: min(var(--max), 92vw);
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
 }
 .goals-grid--2x2 {
   grid-template-columns: repeat(2, 1fr);
@@ -1332,6 +1362,22 @@ footer {
 .page-content {
   padding: 48px 0 64px;
 }
+
+/* When section_open/close is broken, still leave space above the CTA */
+.invisio-page-content > .cta-section {
+  margin-top: 64px;
+}
+.invisio-page-content > section.page-content + .cta-section,
+.invisio-page-content > section.surface-dim + .cta-section,
+.invisio-page-content > section.surface-low + .cta-section {
+  margin-top: 0;
+}
+.invisio-page-content > .philosophy-methodology-card + .cta-section,
+.invisio-page-content > .invisio-constrain + .cta-section,
+.invisio-page-content > .insights-links + .cta-section,
+.invisio-page-content > .goals-grid + .cta-section {
+  margin-top: 64px;
+}
 .page-prose {
   max-width: 65ch;
 }
@@ -1373,36 +1419,67 @@ footer {
 
 .philosophy-methodology-card {
   margin-top: 8px;
+  width: min(var(--max), 92vw);
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
 }
+/* Icon | stacked title/body/chips — resilient if the editor splits markup */
+.philosophy-methodology-card .philosophy-feature,
 .philosophy-feature {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 24px;
+  row-gap: 12px;
+  align-items: start;
 }
 .philosophy-feature-copy {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   min-width: 0;
 }
 .philosophy-feature-icon {
+  grid-column: 1;
+  grid-row: 1;
   font-size: 40px;
   color: var(--md-primary);
   background: var(--md-primary-container);
   padding: 16px;
   border-radius: var(--md-shape-md);
-  flex-shrink: 0;
+}
+.philosophy-feature > :not(.philosophy-feature-icon) {
+  grid-column: 2;
+  min-width: 0;
+}
+.philosophy-feature > p:empty {
+  display: none;
+}
+.philosophy-feature > p {
+  margin: 0;
+  color: var(--md-on-surface-variant);
 }
 .philosophy-closing {
-  margin: 48px auto 0;
+  margin: 48px auto 64px;
   max-width: 58ch;
   text-align: center;
   color: var(--md-on-surface-variant);
 }
+.philosophy-closing.insights-links {
+  max-width: none;
+  width: min(var(--max), 92vw);
+}
 
 @media (max-width: 640px) {
+  .philosophy-methodology-card .philosophy-feature,
   .philosophy-feature {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
+    justify-items: center;
     text-align: center;
+  }
+  .philosophy-feature > :not(.philosophy-feature-icon) {
+    grid-column: 1;
   }
   .facilitation-methods {
     justify-content: center;
@@ -1410,8 +1487,10 @@ footer {
 }
 .facilitation-methods {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 4px;
 }
 .coaching-types-grid {
   margin-top: 8px;

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'INVISIO_VERSION', '1.4.5' );
+define( 'INVISIO_VERSION', '1.4.8' );
 define( 'INVISIO_DIR', get_template_directory() );
 define( 'INVISIO_URI', get_template_directory_uri() );
 

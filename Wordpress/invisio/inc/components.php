@@ -28,6 +28,7 @@ function invisio_component_tags() {
 		'invisio_goals',
 		'invisio_goal',
 		'invisio_page_cta',
+		'invisio_page_links',
 		'invisio_prose',
 		'invisio_section',
 	);
@@ -138,6 +139,20 @@ function invisio_expand_shortcodes_early( $content ) {
 add_filter( 'the_content', 'invisio_expand_shortcodes_early', 8 );
 
 /**
+ * Remove empty paragraphs wpautop inserts between shortcode HTML siblings.
+ *
+ * @param string $content Post content.
+ * @return string
+ */
+function invisio_strip_empty_autop_paragraphs( $content ) {
+	if ( false === strpos( $content, 'philosophy-feature' ) && false === strpos( $content, 'invisio-' ) ) {
+		return $content;
+	}
+	return preg_replace( '#<p>\s*(?:&nbsp;)?\s*</p>#i', '', $content );
+}
+add_filter( 'the_content', 'invisio_strip_empty_autop_paragraphs', 12 );
+
+/**
  * Parse chips attribute or CSV content into chip HTML.
  *
  * @param string $csv Comma-separated labels.
@@ -162,6 +177,32 @@ function invisio_chips_html( $csv, $last_assist = true ) {
 }
 
 /**
+ * Turn a text attribute into paragraph HTML.
+ * Use || between paragraphs.
+ *
+ * @param string $text Raw attribute text.
+ * @return string
+ */
+function invisio_text_attr_to_html( $text ) {
+	$text = trim( html_entity_decode( (string) $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	if ( '' === $text ) {
+		return '';
+	}
+	$parts = preg_split( '/\s*\|\|\s*/', $text );
+	$html  = '';
+	$count = count( $parts );
+	foreach ( $parts as $i => $part ) {
+		$part = trim( $part );
+		if ( '' === $part ) {
+			continue;
+		}
+		$margin = ( $i === $count - 1 ) ? '0 0 16px' : '0 0 12px';
+		$html  .= '<p class="body-medium" style="margin: ' . esc_attr( $margin ) . ';">' . esc_html( $part ) . '</p>';
+	}
+	return $html;
+}
+
+/**
  * Normalize inner shortcode content (paragraphs).
  *
  * @param string $content Raw content.
@@ -171,6 +212,9 @@ function invisio_component_content( $content ) {
 	$content = trim( $content );
 	$content = shortcode_unautop( $content );
 	$content = do_shortcode( $content );
+	if ( '' === $content ) {
+		return '';
+	}
 	if ( false === strpos( $content, '<' ) ) {
 		$content = wpautop( $content );
 	}
@@ -330,7 +374,8 @@ function invisio_sc_intro( $atts, $content = null ) {
 add_shortcode( 'invisio_intro', 'invisio_sc_intro' );
 
 /**
- * [invisio_feature icon="forum" title="..." chips="ToP, World Café"]Paragraphs[/invisio_feature]
+ * [invisio_feature icon="forum" title="..." chips="ToP, World Café" text="Para one.||Para two."]
+ * Prefer the text= attribute (self-closing) — enclosing content is often broken by the Visual editor.
  */
 function invisio_sc_feature( $atts, $content = null ) {
 	$atts = shortcode_atts(
@@ -338,32 +383,23 @@ function invisio_sc_feature( $atts, $content = null ) {
 			'icon'  => 'auto_awesome',
 			'title' => '',
 			'chips' => '',
+			'text'  => '',
 		),
 		$atts,
 		'invisio_feature'
 	);
 
-	$body  = invisio_component_content( (string) $content );
+	$body = invisio_component_content( (string) $content );
+	if ( '' === trim( wp_strip_all_tags( $body ) ) ) {
+		$body = invisio_text_attr_to_html( $atts['text'] );
+	}
 	$chips = invisio_chips_html( $atts['chips'], true );
 
 	ob_start();
 	?>
-	<article class="card philosophy-methodology-card invisio-constrain">
-		<div class="card-content philosophy-feature">
-			<span class="material-symbols-rounded philosophy-feature-icon" aria-hidden="true"><?php echo esc_html( $atts['icon'] ); ?></span>
-			<div class="philosophy-feature-copy">
-				<?php if ( $atts['title'] ) : ?>
-					<h2 class="title-large" style="color: var(--md-primary); margin: 0 0 12px;"><?php echo esc_html( $atts['title'] ); ?></h2>
-				<?php endif; ?>
-				<div class="invisio-feature-body"><?php echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-				<?php if ( $chips ) : ?>
-					<div class="facilitation-methods" aria-label="<?php esc_attr_e( 'Highlights', 'invisio' ); ?>"><?php echo $chips; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-				<?php endif; ?>
-			</div>
-		</div>
-	</article>
+	<article class="card philosophy-methodology-card invisio-constrain"><div class="card-content philosophy-feature"><span class="material-symbols-rounded philosophy-feature-icon" aria-hidden="true"><?php echo esc_html( $atts['icon'] ); ?></span><div class="philosophy-feature-copy"><?php if ( $atts['title'] ) : ?><h2 class="title-large" style="color: var(--md-primary); margin: 0 0 12px;"><?php echo esc_html( $atts['title'] ); ?></h2><?php endif; ?><div class="invisio-feature-body"><?php echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div><?php if ( $chips ) : ?><div class="facilitation-methods" aria-label="<?php esc_attr_e( 'Highlights', 'invisio' ); ?>"><?php echo $chips; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div><?php endif; ?></div></div></article>
 	<?php
-	return ob_get_clean();
+	return trim( ob_get_clean() );
 }
 add_shortcode( 'invisio_feature', 'invisio_sc_feature' );
 
@@ -499,6 +535,52 @@ function invisio_sc_cta( $atts, $content = null ) {
 add_shortcode( 'invisio_page_cta', 'invisio_sc_cta' );
 
 /**
+ * [invisio_page_links primary="Read our approach" primary_url="our-approach" secondary="Meet the team" secondary_url="team"]
+ * Mid-page button row (matches philosophy-closing / insights-links in the HTML).
+ */
+function invisio_sc_page_links( $atts ) {
+	$atts = shortcode_atts(
+		array(
+			'primary'        => '',
+			'primary_url'    => '',
+			'secondary'      => '',
+			'secondary_url'  => '',
+		),
+		$atts,
+		'invisio_page_links'
+	);
+
+	$primary_url   = $atts['primary_url'] ? invisio_page_url( $atts['primary_url'] ) : '';
+	$secondary_url = $atts['secondary_url'] ? invisio_page_url( $atts['secondary_url'] ) : '';
+
+	// Allow full URLs if they don't look like slugs.
+	if ( $atts['primary_url'] && preg_match( '#^(https?:)?//#i', $atts['primary_url'] ) ) {
+		$primary_url = $atts['primary_url'];
+	}
+	if ( $atts['secondary_url'] && preg_match( '#^(https?:)?//#i', $atts['secondary_url'] ) ) {
+		$secondary_url = $atts['secondary_url'];
+	}
+
+	if ( ! $atts['primary'] && ! $atts['secondary'] ) {
+		return '';
+	}
+
+	ob_start();
+	?>
+	<p class="body-large philosophy-closing insights-links invisio-constrain">
+		<?php if ( $atts['primary'] ) : ?>
+			<a href="<?php echo esc_url( $primary_url ? $primary_url : '#' ); ?>" class="btn btn-filled-tonal"><?php echo esc_html( $atts['primary'] ); ?></a>
+		<?php endif; ?>
+		<?php if ( $atts['secondary'] ) : ?>
+			<a href="<?php echo esc_url( $secondary_url ? $secondary_url : '#' ); ?>" class="btn btn-text"><?php echo esc_html( $atts['secondary'] ); ?></a>
+		<?php endif; ?>
+	</p>
+	<?php
+	return trim( ob_get_clean() );
+}
+add_shortcode( 'invisio_page_links', 'invisio_sc_page_links' );
+
+/**
  * [invisio_prose]Freeform paragraphs / lists[/invisio_prose]
  */
 function invisio_sc_prose( $atts, $content = null ) {
@@ -519,9 +601,7 @@ function invisio_facilitation_editable_markup() {
 
 [invisio_intro overline="Facilitation"]Invisio facilitators help groups have productive conversations, reach agreement, and leave with agreed action plans. We hold the process; you own the content.[/invisio_intro]
 
-[invisio_feature icon="forum" title="Our facilitation style" chips="ToP, World Café, Open Space, And more"]We keep a clear line of thought around the questions that matter. All opinions count; we protect ideas that might otherwise be lost and help groups explore them fully.
-
-We bring engagement, relationships, disruption, action, and impact to every event — matching the approach to your objectives.[/invisio_feature]
+[invisio_feature icon="forum" title="Our facilitation style" chips="ToP, World Café, Open Space, And more" text="We keep a clear line of thought around the questions that matter. All opinions count; we protect ideas that might otherwise be lost and help groups explore them fully.||We bring engagement, relationships, disruption, action, and impact to every event — matching the approach to your objectives."]
 
 [invisio_goals overline="The framework" title="Every session includes" lead="Whether two hours or two days, our facilitated events follow four essential phases."]
 [invisio_goal icon="door_open" title="Opening"]Set focus, build psychological safety, and align the group on the task at hand.[/invisio_goal]
@@ -567,7 +647,7 @@ function invisio_register_component_patterns() {
 		),
 		'feature' => array(
 			__( 'Component: Feature card', 'invisio' ),
-			'[invisio_feature icon="forum" title="Card title" chips="Chip one, Chip two"]Add your paragraphs here.[/invisio_feature]',
+			'[invisio_feature icon="forum" title="Card title" chips="Chip one, Chip two" text="Add your first paragraph here.||Add your second paragraph here."]',
 		),
 		'goals'   => array(
 			__( 'Component: Goals / cards grid', 'invisio' ),

@@ -76,16 +76,17 @@ You can mix shared sections across page types (e.g. put `clients-quotes` on a se
 
 ## Editable layout components (recommended)
 
-Paste into the page **Text** tab (Classic Editor). Theme version **1.4.5** expands these shortcodes before `wpautop` so the Visual editor is less likely to break them.
+Paste into the page **Text** tab (Classic Editor). Theme version **1.4.8** expands these shortcodes before `wpautop` so the Visual editor is less likely to break them.
 
 | Shortcode | Purpose |
 |---|---|
 | `[invisio_page_hero lead="..."]Title[/invisio_page_hero]` | Page hero |
 | `[invisio_section_open surface="dim"]` / `[invisio_section_close]` | Opens/closes a content band (use these — do **not** nest shortcodes inside `[invisio_band]`) |
 | `[invisio_intro overline="..." title="..."]Lead[/invisio_intro]` | Section header |
-| `[invisio_feature icon="forum" title="..." chips="A, B"]Text[/invisio_feature]` | Large feature card |
+| `[invisio_feature icon="forum" title="..." chips="A, B" text="Para one.||Para two."]` | Large feature card (use `text=` with `||` between paragraphs — avoids Visual editor breakage) |
 | `[invisio_goals overline="..." title="..." lead="..."]` + nested `[invisio_goal icon="..." title="..."]Text[/invisio_goal]` | 2×2 card grid |
 | `[invisio_page_cta title="..." button="..."]Text[/invisio_page_cta]` | Bottom CTA |
+| `[invisio_page_links primary="..." primary_url="slug" secondary="..." secondary_url="slug"]` | Mid-page button row (e.g. History / Insights) |
 | `[invisio_prose]...[/invisio_prose]` | Simple prose wrapper |
 
 **Important:** Do not wrap other shortcodes inside `[invisio_band]…[/invisio_band]` — the Classic / block editor breaks that and leaves an empty `.wrap`. Use `[invisio_section_open]` … `[invisio_section_close]` instead.
