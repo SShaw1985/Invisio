@@ -142,8 +142,10 @@ function invisio_expand_shortcodes_early( $content ) {
 		return $content;
 	}
 
+	$content = invisio_normalize_shortcode_attribute_quotes( $content );
 	$content = invisio_reassemble_enclosing_shortcodes( $content );
 	$content = invisio_fix_component_shortcodes( $content );
+	$content = invisio_expand_page_hero_prepass( $content );
 
 	global $shortcode_tags;
 	$all = $shortcode_tags;
@@ -161,6 +163,111 @@ function invisio_expand_shortcodes_early( $content ) {
 	return $content;
 }
 add_filter( 'the_content', 'invisio_expand_shortcodes_early', 8 );
+
+/**
+ * Straighten curly / HTML-entity quotes inside [invisio_*] opening tags.
+ * Visual editors often convert title="..." into title=“...” which breaks parsing.
+ *
+ * @param string $content Post content.
+ * @return string
+ */
+function invisio_normalize_shortcode_attribute_quotes( $content ) {
+	return preg_replace_callback(
+		'/\[invisio_[a-z0-9_-]+\b[^\]]*\]/i',
+		static function ( $m ) {
+			$tag = html_entity_decode( $m[0], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			$tag = str_replace(
+				array( "\xE2\x80\x9C", "\xE2\x80\x9D", "\xE2\x80\x98", "\xE2\x80\x99", '«', '»' ),
+				array( '"', '"', "'", "'", '"', '"' ),
+				$tag
+			);
+			return $tag;
+		},
+		$content
+	);
+}
+
+/**
+ * Reliable [invisio_page_hero] expansion before wpautop can split it.
+ * Supports:
+ *   [invisio_page_hero title="..." text="..."]
+ *   [invisio_page_hero title="..."]Lead…[/invisio_page_hero]
+ *   [invisio_page_hero lead="..."]Title[/invisio_page_hero]
+ *
+ * @param string $content Post content.
+ * @return string
+ */
+function invisio_expand_page_hero_prepass( $content ) {
+	// Enclosing form first.
+	$content = preg_replace_callback(
+		'/\[invisio_page_hero\b([^\]]*)\](.*?)\[\/invisio_page_hero\]/is',
+		static function ( $m ) {
+			$atts = shortcode_parse_atts( $m[1] );
+			if ( ! is_array( $atts ) ) {
+				$atts = array();
+			}
+			$atts['_inner'] = $m[2];
+			return invisio_render_page_hero_from_atts( $atts );
+		},
+		$content
+	);
+
+	// Self-closing leftovers (title= / text= / lead=).
+	$content = preg_replace_callback(
+		'/\[invisio_page_hero\b([^\]]*)\/?\]/i',
+		static function ( $m ) {
+			$atts = shortcode_parse_atts( $m[1] );
+			if ( ! is_array( $atts ) ) {
+				$atts = array();
+			}
+			return invisio_render_page_hero_from_atts( $atts );
+		},
+		$content
+	);
+
+	return $content;
+}
+
+/**
+ * Build hero HTML from parsed attributes (+ optional _inner body).
+ *
+ * @param array $atts Attributes.
+ * @return string
+ */
+function invisio_render_page_hero_from_atts( $atts ) {
+	$title_attr = isset( $atts['title'] ) ? trim( html_entity_decode( (string) $atts['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) : '';
+	$lead_attr  = isset( $atts['lead'] ) ? trim( html_entity_decode( (string) $atts['lead'], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) : '';
+	$text_attr  = isset( $atts['text'] ) ? trim( html_entity_decode( (string) $atts['text'], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) : '';
+	$inner      = isset( $atts['_inner'] ) ? (string) $atts['_inner'] : '';
+	$inner      = trim( wp_strip_all_tags( html_entity_decode( $inner, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+	$inner      = trim( preg_replace( '/\s+/u', ' ', $inner ) );
+
+	if ( '' !== $title_attr ) {
+		$title = $title_attr;
+		$lead  = ( '' !== $text_attr ) ? $text_attr : ( ( '' !== $lead_attr ) ? $lead_attr : $inner );
+	} elseif ( '' !== $text_attr || '' !== $lead_attr ) {
+		$title = $inner ? $inner : get_the_title();
+		$lead  = ( '' !== $text_attr ) ? $text_attr : $lead_attr;
+	} else {
+		$title = $inner ? $inner : get_the_title();
+		$lead  = '';
+	}
+
+	$lead = trim( preg_replace( '/\s+/u', ' ', (string) $lead ) );
+
+	ob_start();
+	?>
+	<section class="hero" aria-labelledby="page-title">
+		<div class="wrap">
+			<h1 class="display" id="page-title"><?php echo esc_html( $title ); ?></h1>
+			<?php if ( '' !== $lead ) : ?>
+				<p class="hero-lead"><?php echo esc_html( $lead ); ?></p>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php
+	return trim( ob_get_clean() );
+}
 
 /**
  * Remove empty paragraphs wpautop inserts between shortcode HTML siblings.
@@ -271,70 +378,22 @@ function invisio_component_content( $content ) {
 }
 
 /**
- * [invisio_page_hero title="Facilitation Services"]Long lead text…[/invisio_page_hero]
- * Prefer title= + enclosed lead (long copy breaks if stuffed into lead="…").
- * Legacy: [invisio_page_hero lead="Short lead."]Title[/invisio_page_hero]
+ * [invisio_page_hero title="Coaching" text="Lead sentence."]
+ * Prefer self-closing title= + text= (most reliable in the Classic/Visual editor).
+ * Also supports: [invisio_page_hero title="Coaching"]Lead…[/invisio_page_hero]
  */
 function invisio_sc_hero( $atts, $content = null ) {
 	$atts = shortcode_atts(
 		array(
 			'lead'  => '',
 			'title' => '',
+			'text'  => '',
 		),
 		$atts,
 		'invisio_page_hero'
 	);
-
-	$inner = trim( wp_strip_all_tags( do_shortcode( shortcode_unautop( (string) $content ) ) ) );
-	$inner = trim( html_entity_decode( $inner, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-
-	// Preferred: title attribute + body as lead (supports long multi-paragraph-safe text).
-	if ( $atts['title'] ) {
-		$title = $atts['title'];
-		$lead  = $atts['lead'] ? $atts['lead'] : $inner;
-	} else {
-		// Legacy: body is the title; lead comes from the lead attribute.
-		$title = $inner;
-		$lead  = $atts['lead'];
-	}
-
-	if ( '' === $title ) {
-		$title = get_the_title();
-	}
-
-	$lead = trim( html_entity_decode( (string) $lead, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-	$lead = preg_replace( '/\s+/u', ' ', $lead );
-
-	if ( '' === $lead && has_excerpt() ) {
-		$lead = get_the_excerpt();
-	}
-
-	// Last resort: known page-slug defaults (same as section-page-hero).
-	if ( '' === $lead ) {
-		$slug     = get_post_field( 'post_name', get_the_ID() );
-		$defaults = array(
-			'facilitation' => __( 'We design and manage the process so your group can focus on the conversation and reach clear outcomes.', 'invisio' ),
-			'coaching'     => __( 'Executive, team, and line coaching to build capability and navigate complex challenges.', 'invisio' ),
-			'insights'     => __( 'Custom surveys and mystery customer programmes for continuous quality improvement.', 'invisio' ),
-			'programmes'   => __( 'Bespoke learning and development for leaders and teams.', 'invisio' ),
-		);
-		if ( isset( $defaults[ $slug ] ) ) {
-			$lead = $defaults[ $slug ];
-		}
-	}
-
-	ob_start();
-	?>
-	<section class="hero" aria-labelledby="page-title">
-		<div class="wrap">
-			<h1 class="display" id="page-title"><?php echo esc_html( $title ); ?></h1>
-			<?php if ( $lead ) : ?>
-				<p class="hero-lead"><?php echo esc_html( $lead ); ?></p>
-			<?php endif; ?>
-		</div>
-	</section>
-	<?php
-	return ob_get_clean();
+	$atts['_inner'] = (string) $content;
+	return invisio_render_page_hero_from_atts( $atts );
 }
 add_shortcode( 'invisio_page_hero', 'invisio_sc_hero' );
 
@@ -1350,7 +1409,7 @@ add_shortcode( 'invisio_prose', 'invisio_sc_prose' );
  */
 function invisio_facilitation_editable_markup() {
 	return <<<'MARKUP'
-[invisio_page_hero title="Facilitation Services"]We design and manage the process so your group can focus on the conversation and reach clear outcomes.[/invisio_page_hero]
+[invisio_page_hero title="Facilitation Services" text="We design and manage the process so your group can focus on the conversation and reach clear outcomes."]
 
 [invisio_section_open surface="dim"]
 
@@ -1398,7 +1457,7 @@ function invisio_register_component_patterns() {
 	$starters = array(
 		'hero'    => array(
 			__( 'Component: Hero', 'invisio' ),
-			'[invisio_page_hero title="Your page title"]Add your lead sentence here.[/invisio_page_hero]',
+			'[invisio_page_hero title="Your page title" text="Add your lead sentence here."]',
 		),
 		'feature' => array(
 			__( 'Component: Feature card', 'invisio' ),

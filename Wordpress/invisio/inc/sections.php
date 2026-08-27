@@ -445,7 +445,8 @@ function invisio_content_is_empty( $content ) {
  * @param string $type Stack type for empty content.
  */
 function invisio_the_configurable_page( $type ) {
-	$content = (string) get_the_content( null, false );
+	$post    = get_post();
+	$content = $post ? (string) $post->post_content : (string) get_the_content( null, false );
 	if ( ! invisio_content_is_empty( $content ) ) {
 		$class = ( 'home' === $type ) ? 'invisio-home-content' : 'invisio-page-content';
 		echo '<div class="' . esc_attr( $class ) . '">';

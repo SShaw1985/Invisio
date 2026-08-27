@@ -1,4 +1,4 @@
-[invisio_page_hero title="Coaching"]Executive, team, and line coaching to build capability and navigate complex challenges.[/invisio_page_hero]
+[invisio_page_hero title="Coaching" text="Executive, team, and line coaching to build capability and navigate complex challenges."]
 
 [invisio_section_open surface="dim"]
 
