@@ -1479,6 +1479,57 @@ footer {
   margin-right: auto;
   box-sizing: border-box;
 }
+
+/* Image + copy split (Programmes / service pages) */
+.invisio-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin: 28px auto;
+  width: min(var(--max), 92vw);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.invisio-split--flip .invisio-split-copy { order: 2; }
+.invisio-split--flip .invisio-split-photo { order: 1; }
+.invisio-split-copy .overline { display: inline-block; margin-bottom: 8px; }
+.invisio-split-copy .headline-large { margin: 0 0 12px; }
+.invisio-split-body p {
+  margin: 0 0 12px;
+  color: var(--md-on-surface-variant);
+  line-height: 1.6;
+}
+.invisio-split-body p:last-child { margin-bottom: 0; }
+.invisio-split-photo {
+  border-radius: var(--md-shape-xl);
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  box-shadow: var(--md-elevation-2);
+}
+.invisio-figure {
+  margin: 28px auto;
+  text-align: center;
+  width: min(var(--max), 92vw);
+  max-width: 100%;
+}
+.invisio-figure img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
+@media (max-width: 900px) {
+  .invisio-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .invisio-split--flip .invisio-split-copy,
+  .invisio-split--flip .invisio-split-photo {
+    order: unset;
+  }
+}
+
 /* Icon | stacked title/body/chips — resilient if the editor splits markup */
 .philosophy-methodology-card .philosophy-feature,
 .philosophy-feature {

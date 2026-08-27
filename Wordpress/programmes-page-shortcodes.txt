@@ -1,0 +1,56 @@
+[invisio_page_hero lead="Programmes delivered in person, virtually, or hybrid — tailored to your organisation."]Training & Development[/invisio_page_hero]
+
+[invisio_section_open surface="dim" id="learning-philosophy"]
+
+[invisio_split image="1787" title="Our Learning Philosophy" text="We make immediate connections between the wider environment, sector, organisation and the team.||We are disruptive and engage leaders and teams quickly.||We take organisations, teams and individuals on a focused journey.||We transform the mindsets and capabilities so that individuals have a positive impact on their organisation.||We enable powerful and empathetic conversations through impactful interventions." cta="Learn More About Our Approach" cta_url="our-approach"]
+
+[invisio_section_close]
+
+[invisio_section_open surface="low" id="bootcamps"]
+
+[invisio_split image="1532" flip="1" overline="Development" title="Invisio Bootcamps" text="Is your team or organization feeling stuck? You’ve got the knowledge, but the doing is the challenge. Whether it’s a mindset hurdle, stalled strategy, or a process roadblock, you’re not alone. It’s time to push past the plateau with Invisio Bootcamps.||What is an Invisio Bootcamp? An intensive, immersive development program designed to get you unstuck. Over a series of focused, action-oriented sessions and micro learnings, we help you break through barriers – whether it’s a skill gap, a mindset shift, or a process overhaul.||Who are they for? Bootcamps are for those who have already mastered the basics and are ready for more. They’re tailored to meet your team’s specific needs and are crafted in partnership with you."]
+
+[invisio_goals overline="What’s included" title="Bootcamps typically include" lead="Focused sessions and micro-learnings that drive real progress."]
+[invisio_goal icon="bolt" title="Action-oriented workshops"]Intensive sessions designed to move from knowing to doing.[/invisio_goal]
+[invisio_goal icon="calendar_month" title="Targeted weekly activities"]Practical follow-through between sessions so learning sticks.[/invisio_goal]
+[invisio_goal icon="medical_services" title="Surgery Clinics"]Troubleshoot live challenges with expert support.[/invisio_goal]
+[invisio_goal icon="diversity_3" title="Peer accountability"]Partner support, manager reviews, and ongoing resources.[/invisio_goal]
+[/invisio_goals]
+
+[invisio_feature icon="school" title="We offer Bootcamps in" chips="Performance Management, Project Management, Delegation Skills, Financial Acumen, Strategy Execution, And more" text="Co-created with you around your unique challenges — so the solution drives real progress."]
+
+[invisio_section_close]
+
+[invisio_section_open surface="dim" id="platforms"]
+
+[invisio_split image="2796" title="Our Learning Platforms" text="At Invisio, we have experience with businesses of all sizes and structures. Whether you and your team prefer remote learning, or enjoy face-to-face interaction, our facilitators and trainers create a bespoke solution for your team." chips="Face-to-Face Learning, Online – Synchronous/Asynchronous, Online Learning Platform, Blended Learning"]
+
+[invisio_section_close]
+
+[invisio_section_open surface="low" id="project-brief"]
+
+[invisio_split image="1519" flip="1" overline="Experience" title="Past Project Brief" text="The design, development, and delivery of a program to support the roll out of new codes of practice in relation to alcohol advertising; a bank-wide learning intervention and supports to deliver on Customer Experience objectives; training to ensure consistency of quality in-car testing; an employee induction program for a global financial services organisation; a training pack and videos for all retail staff in a high street retail chain; and a blended solution for a franchised chain of off-licenses.||The latter of these projects resulted in Invisio receiving an outstanding achievement award in the category of Best Consultancy Partnership."]
+
+[invisio_section_close]
+
+[invisio_section_open surface="dim" id="programmes"]
+
+[invisio_intro overline="Directory" title="Our Programmes" center="1"]Explore our core programme families below. Download the full Directory of Services for the complete catalogue.[/invisio_intro]
+
+[invisio_feature icon="groups" title="Managing your people programmes" chips="Leading for Performance, Managing for Performance, Supervising for Performance, Team Management, Team Building, Coaching for Success, Coaching in the Line Programme, Winning Negotiation Skills, Conflict Resolution Skills, Recruiting for Success, Performance Management, Performance Appraisal Skills for Managers, Powerful Performance Conversations, Performance Appraisal Skills for Staff, Managing Change – an introduction, Managing Change, Train the Trainer, Trainer Upskilling Workshop, Managing the Learning & Development Function, Managing Meetings, Facilitation Skills, Project Management, Practical Project Management Skills" text="Leadership, team, coaching and performance programmes for managers and people leaders."]
+
+[invisio_feature icon="person" title="Managing yourself programmes" chips="Time Management, Stress Management, Presentation Skills, Critical Conversations, Managing Quality Conversations" text="Personal effectiveness and presence programmes."]
+
+[invisio_feature icon="support_agent" title="Managing your customer programmes" chips="Managing Service Excellence, Delivering Service Excellence, Customer Care Programme for Telesales Representatives, Effective Telephone Techniques" text="Service excellence and customer care programmes."]
+
+[invisio_feature icon="analytics" title="Managing your business programmes" chips="Finance for Non-Financial Managers, Developing & Implementing Strategy, Strategy Development, Budgeting for Managers, Preparing a Business Plan, Credit Control & Debt Collection" text="Commercial and strategic capability programmes."]
+
+[invisio_page_links primary="Download Our Directory Of Services" primary_url="https://invisio.ie/3d-flip-book/directory-of-services-2024/"]
+
+[invisio_section_close]
+
+[invisio_page_cta title="What's the next step?" button="Get In Touch Today"]Reach out to a member of our team to schedule your Discovery Call.[/invisio_page_cta]
+
+[invisio_section_open surface="none"]
+[invisio_figure image="1922"]
+[invisio_section_close]

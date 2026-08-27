@@ -29,6 +29,8 @@ function invisio_component_tags() {
 		'invisio_goal',
 		'invisio_page_cta',
 		'invisio_page_links',
+		'invisio_split',
+		'invisio_figure',
 		'invisio_team_open',
 		'invisio_team_close',
 		'invisio_team_member',
@@ -628,24 +630,126 @@ function invisio_sc_page_links( $atts ) {
 add_shortcode( 'invisio_page_links', 'invisio_sc_page_links' );
 
 /**
- * Resolve a team photo from attachment ID, absolute URL, or theme image filename.
+ * Resolve an image URL from attachment ID, absolute URL, or theme filename.
  *
  * @param string $image Attribute value.
+ * @param string $size  Attachment size when using an ID.
  * @return string URL or empty.
  */
-function invisio_team_image_url( $image ) {
+function invisio_resolve_image_url( $image, $size = 'large' ) {
 	$image = trim( (string) $image );
 	if ( '' === $image ) {
 		return '';
 	}
 	if ( ctype_digit( $image ) ) {
-		$url = wp_get_attachment_image_url( (int) $image, 'medium_large' );
+		$url = wp_get_attachment_image_url( (int) $image, $size );
 		return $url ? $url : '';
 	}
 	if ( preg_match( '#^(https?:)?//#i', $image ) || 0 === strpos( $image, '/' ) ) {
 		return $image;
 	}
 	return invisio_img( $image );
+}
+
+/**
+ * [invisio_split image="1787" title="..." text="Para one.||Para two." chips="A, B" cta="Learn more" cta_url="our-approach" flip="0"]
+ * Image + copy row. Prefer Text tab / self-closing. flip="1" puts the image on the left.
+ */
+function invisio_sc_split( $atts ) {
+	$atts = shortcode_atts(
+		array(
+			'image'   => '',
+			'flip'    => '0',
+			'overline'=> '',
+			'title'   => '',
+			'text'    => '',
+			'chips'   => '',
+			'cta'     => '',
+			'cta_url' => '',
+			'alt'     => '',
+		),
+		$atts,
+		'invisio_split'
+	);
+
+	$img_url = invisio_resolve_image_url( $atts['image'], 'large' );
+	$body    = invisio_text_attr_to_html( $atts['text'] );
+	$chips   = invisio_chips_html( $atts['chips'], true );
+	$flip    = ( '1' === (string) $atts['flip'] || 'true' === strtolower( (string) $atts['flip'] ) );
+
+	$cta_url = '';
+	if ( $atts['cta_url'] ) {
+		if ( preg_match( '#^(https?:)?//#i', $atts['cta_url'] ) ) {
+			$cta_url = $atts['cta_url'];
+		} else {
+			$cta_url = invisio_page_url( $atts['cta_url'] );
+		}
+	}
+
+	$classes = 'invisio-split invisio-constrain' . ( $flip ? ' invisio-split--flip' : '' );
+
+	ob_start();
+	?>
+	<div class="<?php echo esc_attr( $classes ); ?>">
+		<div class="invisio-split-copy">
+			<?php if ( $atts['overline'] ) : ?>
+				<span class="overline"><?php echo esc_html( $atts['overline'] ); ?></span>
+			<?php endif; ?>
+			<?php if ( $atts['title'] ) : ?>
+				<h2 class="headline-large" style="color: var(--md-on-surface); font-size: 1.75rem;"><?php echo esc_html( $atts['title'] ); ?></h2>
+			<?php endif; ?>
+			<?php if ( $body ) : ?>
+				<div class="invisio-split-body"><?php echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+			<?php endif; ?>
+			<?php if ( $chips ) : ?>
+				<div class="facilitation-methods" style="margin-top: 16px;" aria-label="<?php esc_attr_e( 'Highlights', 'invisio' ); ?>"><?php echo $chips; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+			<?php endif; ?>
+			<?php if ( $atts['cta'] ) : ?>
+				<p style="margin-top: 24px;">
+					<a href="<?php echo esc_url( $cta_url ? $cta_url : '#' ); ?>" class="btn btn-outlined"><?php echo esc_html( $atts['cta'] ); ?></a>
+				</p>
+			<?php endif; ?>
+		</div>
+		<?php if ( $img_url ) : ?>
+			<img class="invisio-split-photo" src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $atts['alt'] ? $atts['alt'] : $atts['title'] ); ?>" loading="lazy" width="900" height="675">
+		<?php endif; ?>
+	</div>
+	<?php
+	return trim( ob_get_clean() );
+}
+add_shortcode( 'invisio_split', 'invisio_sc_split' );
+
+/**
+ * [invisio_figure image="1922"]
+ * Centered full-width figure (e.g. logo strip).
+ */
+function invisio_sc_figure( $atts ) {
+	$atts = shortcode_atts(
+		array(
+			'image' => '',
+			'alt'   => '',
+		),
+		$atts,
+		'invisio_figure'
+	);
+
+	$img_url = invisio_resolve_image_url( $atts['image'], 'full' );
+	if ( ! $img_url ) {
+		return '';
+	}
+
+	return '<p class="invisio-figure invisio-constrain"><img src="' . esc_url( $img_url ) . '" alt="' . esc_attr( $atts['alt'] ) . '" loading="lazy"></p>';
+}
+add_shortcode( 'invisio_figure', 'invisio_sc_figure' );
+
+/**
+ * Resolve a team photo from attachment ID, absolute URL, or theme image filename.
+ *
+ * @param string $image Attribute value.
+ * @return string URL or empty.
+ */
+function invisio_team_image_url( $image ) {
+	return invisio_resolve_image_url( $image, 'medium_large' );
 }
 
 /**

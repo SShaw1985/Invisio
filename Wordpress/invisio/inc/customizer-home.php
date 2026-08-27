@@ -40,6 +40,30 @@ function invisio_mod_image( $key, $default_url = '' ) {
 }
 
 /**
+ * Link theme mod: full URL, site path, page slug, or #anchor.
+ *
+ * @param string $key     Setting key (without invisio_ prefix).
+ * @param string $default Default slug or URL.
+ * @return string
+ */
+function invisio_mod_link( $key, $default = '' ) {
+	$value = trim( (string) invisio_mod( $key, $default ) );
+	if ( '' === $value ) {
+		$value = $default;
+	}
+	if ( '' === $value ) {
+		return '#';
+	}
+	if ( '#' === $value[0] ) {
+		return $value;
+	}
+	if ( preg_match( '#^(https?:)?//#i', $value ) || 0 === strpos( $value, '/' ) ) {
+		return $value;
+	}
+	return invisio_page_url( $value );
+}
+
+/**
  * Register Customizer panels / sections / settings.
  *
  * @param WP_Customize_Manager $wp_customize Customizer.
@@ -184,15 +208,19 @@ function invisio_home_customizer_fields() {
 				'service_1_title'   => array( 'label' => __( 'Panel 1 title', 'invisio' ), 'default' => 'Training and development' ),
 				'service_1_text'    => array( 'label' => __( 'Panel 1 text', 'invisio' ), 'default' => 'Build confident leaders and practical skills your people use every day.', 'textarea' => true ),
 				'service_1_cta'     => array( 'label' => __( 'Panel 1 CTA', 'invisio' ), 'default' => 'Explore programmes' ),
+				'service_1_url'     => array( 'label' => __( 'Panel 1 link', 'invisio' ), 'default' => 'programmes', 'description' => __( 'Page slug (e.g. programmes), full URL, or path.', 'invisio' ) ),
 				'service_2_title'   => array( 'label' => __( 'Panel 2 title', 'invisio' ), 'default' => 'Facilitation' ),
 				'service_2_text'    => array( 'label' => __( 'Panel 2 text', 'invisio' ), 'default' => 'Workshops, strategy sessions and away-days that reach clear outcomes.', 'textarea' => true ),
 				'service_2_cta'     => array( 'label' => __( 'Panel 2 CTA', 'invisio' ), 'default' => 'Explore facilitation' ),
+				'service_2_url'     => array( 'label' => __( 'Panel 2 link', 'invisio' ), 'default' => 'facilitation', 'description' => __( 'Page slug (e.g. facilitation), full URL, or path.', 'invisio' ) ),
 				'service_3_title'   => array( 'label' => __( 'Panel 3 title', 'invisio' ), 'default' => 'Coaching' ),
 				'service_3_text'    => array( 'label' => __( 'Panel 3 text', 'invisio' ), 'default' => 'Executive and team coaching that builds capability through complex challenges.', 'textarea' => true ),
 				'service_3_cta'     => array( 'label' => __( 'Panel 3 CTA', 'invisio' ), 'default' => 'Explore coaching' ),
+				'service_3_url'     => array( 'label' => __( 'Panel 3 link', 'invisio' ), 'default' => 'coaching', 'description' => __( 'Page slug (e.g. coaching), full URL, or path.', 'invisio' ) ),
 				'service_4_title'   => array( 'label' => __( 'Panel 4 title', 'invisio' ), 'default' => 'Insights' ),
 				'service_4_text'    => array( 'label' => __( 'Panel 4 text', 'invisio' ), 'default' => 'Surveys, mystery customer programmes and assessments that turn feedback into action.', 'textarea' => true ),
 				'service_4_cta'     => array( 'label' => __( 'Panel 4 CTA', 'invisio' ), 'default' => 'Explore insights' ),
+				'service_4_url'     => array( 'label' => __( 'Panel 4 link', 'invisio' ), 'default' => 'insights', 'description' => __( 'Page slug (e.g. insights), full URL, or path.', 'invisio' ) ),
 				'service_1_image'   => array( 'label' => __( 'Panel 1 image', 'invisio' ), 'image' => true, 'default' => 0 ),
 				'service_2_image'   => array( 'label' => __( 'Panel 2 image', 'invisio' ), 'image' => true, 'default' => 0 ),
 				'service_3_image'   => array( 'label' => __( 'Panel 3 image', 'invisio' ), 'image' => true, 'default' => 0 ),
