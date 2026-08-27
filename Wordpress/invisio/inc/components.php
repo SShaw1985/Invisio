@@ -271,26 +271,56 @@ function invisio_component_content( $content ) {
 }
 
 /**
- * [invisio_page_hero lead="..."]Page title[/invisio_page_hero]
+ * [invisio_page_hero title="Facilitation Services"]Long lead text…[/invisio_page_hero]
+ * Prefer title= + enclosed lead (long copy breaks if stuffed into lead="…").
+ * Legacy: [invisio_page_hero lead="Short lead."]Title[/invisio_page_hero]
  */
 function invisio_sc_hero( $atts, $content = null ) {
 	$atts = shortcode_atts(
 		array(
-			'lead' => '',
+			'lead'  => '',
+			'title' => '',
 		),
 		$atts,
 		'invisio_page_hero'
 	);
 
-	$title = trim( do_shortcode( shortcode_unautop( (string) $content ) ) );
-	$title = wp_strip_all_tags( $title );
+	$inner = trim( wp_strip_all_tags( do_shortcode( shortcode_unautop( (string) $content ) ) ) );
+	$inner = trim( html_entity_decode( $inner, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+
+	// Preferred: title attribute + body as lead (supports long multi-paragraph-safe text).
+	if ( $atts['title'] ) {
+		$title = $atts['title'];
+		$lead  = $atts['lead'] ? $atts['lead'] : $inner;
+	} else {
+		// Legacy: body is the title; lead comes from the lead attribute.
+		$title = $inner;
+		$lead  = $atts['lead'];
+	}
+
 	if ( '' === $title ) {
 		$title = get_the_title();
 	}
 
-	$lead = $atts['lead'];
+	$lead = trim( html_entity_decode( (string) $lead, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	$lead = preg_replace( '/\s+/u', ' ', $lead );
+
 	if ( '' === $lead && has_excerpt() ) {
 		$lead = get_the_excerpt();
+	}
+
+	// Last resort: known page-slug defaults (same as section-page-hero).
+	if ( '' === $lead ) {
+		$slug     = get_post_field( 'post_name', get_the_ID() );
+		$defaults = array(
+			'facilitation' => __( 'We design and manage the process so your group can focus on the conversation and reach clear outcomes.', 'invisio' ),
+			'coaching'     => __( 'Executive, team, and line coaching to build capability and navigate complex challenges.', 'invisio' ),
+			'insights'     => __( 'Custom surveys and mystery customer programmes for continuous quality improvement.', 'invisio' ),
+			'programmes'   => __( 'Bespoke learning and development for leaders and teams.', 'invisio' ),
+		);
+		if ( isset( $defaults[ $slug ] ) ) {
+			$lead = $defaults[ $slug ];
+		}
 	}
 
 	ob_start();
@@ -387,7 +417,7 @@ function invisio_sc_band( $atts, $content = null ) {
 add_shortcode( 'invisio_band', 'invisio_sc_band' );
 
 /**
- * [invisio_intro overline="Facilitation" center="1"]Lead text[/invisio_intro]
+ * [invisio_intro overline="Facilitation" center="1" chips="Executive, Team"]Lead text[/invisio_intro]
  */
 function invisio_sc_intro( $atts, $content = null ) {
 	$atts = shortcode_atts(
@@ -395,6 +425,7 @@ function invisio_sc_intro( $atts, $content = null ) {
 			'overline' => '',
 			'title'    => '',
 			'center'   => '1',
+			'chips'    => '',
 		),
 		$atts,
 		'invisio_intro'
@@ -403,6 +434,7 @@ function invisio_sc_intro( $atts, $content = null ) {
 	$center = ( '1' === (string) $atts['center'] || 'true' === strtolower( (string) $atts['center'] ) );
 	$header = 'section-header invisio-constrain' . ( $center ? ' center' : '' );
 	$body   = invisio_component_content( (string) $content );
+	$chips  = invisio_chips_html( $atts['chips'], true );
 
 	ob_start();
 	?>
@@ -415,6 +447,9 @@ function invisio_sc_intro( $atts, $content = null ) {
 		<?php endif; ?>
 		<?php if ( $body ) : ?>
 			<div class="body-large"><?php echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+		<?php endif; ?>
+		<?php if ( $chips ) : ?>
+			<div class="facilitation-methods" style="justify-content: <?php echo $center ? 'center' : 'flex-start'; ?>; margin-top: 20px;" aria-label="<?php esc_attr_e( 'Highlights', 'invisio' ); ?>"><?php echo $chips; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 		<?php endif; ?>
 	</div>
 	<?php
@@ -1315,7 +1350,7 @@ add_shortcode( 'invisio_prose', 'invisio_sc_prose' );
  */
 function invisio_facilitation_editable_markup() {
 	return <<<'MARKUP'
-[invisio_page_hero lead="We design and manage the process so your group can focus on the conversation and reach clear outcomes."]Facilitation Services[/invisio_page_hero]
+[invisio_page_hero title="Facilitation Services"]We design and manage the process so your group can focus on the conversation and reach clear outcomes.[/invisio_page_hero]
 
 [invisio_section_open surface="dim"]
 
@@ -1363,7 +1398,7 @@ function invisio_register_component_patterns() {
 	$starters = array(
 		'hero'    => array(
 			__( 'Component: Hero', 'invisio' ),
-			'[invisio_page_hero lead="Add your lead sentence here."]Your page title[/invisio_page_hero]',
+			'[invisio_page_hero title="Your page title"]Add your lead sentence here.[/invisio_page_hero]',
 		),
 		'feature' => array(
 			__( 'Component: Feature card', 'invisio' ),

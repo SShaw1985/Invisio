@@ -1,0 +1,16 @@
+[invisio_page_hero title="Coaching"]Executive, team, and line coaching to build capability and navigate complex challenges.[/invisio_page_hero]
+
+[invisio_section_open surface="dim"]
+
+[invisio_intro overline="Coaching" chips="Executive, Team, Line managers, In person or virtual"]Invisio provides executive coaching, team coaching, and coaching integrated with learning programmes — in person or virtually.[/invisio_intro]
+
+[invisio_goals]
+[invisio_goal icon="groups" title="Team coaching"]We work with the team as its own entity — surfacing dynamics that help or hinder performance, contracting with the team and leader, and live coaching in the flow of real meetings.[/invisio_goal]
+[invisio_goal icon="workspace_premium" title="Executive & line coaching"]One-to-one support for senior leaders and managers — building confidence, stakeholder impact, and sustainable behaviour change aligned to your strategy.[/invisio_goal]
+[/invisio_goals]
+
+[invisio_feature icon="handshake" title="How engagements work" chips="Contract, Diagnose, Coach live, Review & embed" text="Coaching begins with clear objectives agreed with you and the organisation. We use diagnostics where needed, then regular review so progress stays visible and accountable."]
+
+[invisio_section_close]
+
+[invisio_page_cta title="What's the next step?" button="Get in touch today"]Reach out to a member of our team to schedule your discovery call.[/invisio_page_cta]
