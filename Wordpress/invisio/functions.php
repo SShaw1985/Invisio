@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'INVISIO_VERSION', '1.5.7' );
+define( 'INVISIO_VERSION', '1.5.8' );
 define( 'INVISIO_DIR', get_template_directory() );
 define( 'INVISIO_URI', get_template_directory_uri() );
 
@@ -126,7 +126,25 @@ function invisio_contact_url() {
  * @return string
  */
 function invisio_email() {
-	return apply_filters( 'invisio_email', 'info@invisio.ie' );
+	return apply_filters( 'invisio_email', invisio_mod( 'contact_email', 'info@invisio.ie' ) );
+}
+
+/**
+ * Site contact phone (display string).
+ *
+ * @return string
+ */
+function invisio_phone() {
+	return apply_filters( 'invisio_phone', invisio_mod( 'contact_phone', '+353 (0)1 234 5678' ) );
+}
+
+/**
+ * Site contact location / address line.
+ *
+ * @return string
+ */
+function invisio_location() {
+	return apply_filters( 'invisio_location', invisio_mod( 'contact_location', 'Dublin, Ireland' ) );
 }
 
 /**

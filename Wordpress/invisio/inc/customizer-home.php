@@ -64,6 +64,12 @@ function invisio_customize_register( $wp_customize ) {
 			'priority'    => 32,
 			'sections'    => invisio_shared_cta_customizer_fields(),
 		),
+		'invisio_site' => array(
+			'title'       => __( 'Invisio Footer & contact', 'invisio' ),
+			'description' => __( 'Site-wide contact details shown in the footer and used for email links across the theme.', 'invisio' ),
+			'priority'    => 29,
+			'sections'    => invisio_site_contact_customizer_fields(),
+		),
 	);
 
 	foreach ( $panels as $panel_id => $panel ) {
@@ -89,13 +95,21 @@ function invisio_customize_register( $wp_customize ) {
 				$setting_id = 'invisio_' . $key;
 				$is_image   = ! empty( $field['image'] );
 
+				if ( $is_image ) {
+					$sanitize = 'absint';
+				} elseif ( ! empty( $field['sanitize'] ) ) {
+					$sanitize = $field['sanitize'];
+				} elseif ( ! empty( $field['textarea'] ) ) {
+					$sanitize = 'sanitize_textarea_field';
+				} else {
+					$sanitize = 'sanitize_text_field';
+				}
+
 				$wp_customize->add_setting(
 					$setting_id,
 					array(
 						'default'           => $is_image ? 0 : $field['default'],
-						'sanitize_callback' => $is_image
-							? 'absint'
-							: ( ! empty( $field['textarea'] ) ? 'sanitize_textarea_field' : 'sanitize_text_field' ),
+						'sanitize_callback' => $sanitize,
 						'transport'         => 'refresh',
 					)
 				);
@@ -119,9 +133,10 @@ function invisio_customize_register( $wp_customize ) {
 					$wp_customize->add_control(
 						$setting_id,
 						array(
-							'label'   => $field['label'],
-							'section' => $panel_id . '_' . $section_id,
-							'type'    => ! empty( $field['textarea'] ) ? 'textarea' : 'text',
+							'label'       => $field['label'],
+							'description' => ! empty( $field['description'] ) ? $field['description'] : '',
+							'section'     => $panel_id . '_' . $section_id,
+							'type'        => ! empty( $field['textarea'] ) ? 'textarea' : 'text',
 						)
 					);
 				}
@@ -331,6 +346,40 @@ function invisio_shared_cta_customizer_fields() {
 				'page_cta_title'  => array( 'label' => __( 'Headline', 'invisio' ), 'default' => "What's the next step?" ),
 				'page_cta_text'   => array( 'label' => __( 'Text', 'invisio' ), 'default' => 'Reach out to a member of our team to schedule your discovery call.', 'textarea' => true ),
 				'page_cta_button' => array( 'label' => __( 'Button label', 'invisio' ), 'default' => 'Get in touch today' ),
+			),
+		),
+	);
+}
+
+/**
+ * Site-wide footer / contact Customizer fields.
+ *
+ * @return array
+ */
+function invisio_site_contact_customizer_fields() {
+	return array(
+		'contact' => array(
+			'title'  => __( 'Contact details', 'invisio' ),
+			'fields' => array(
+				'contact_email'    => array(
+					'label'       => __( 'Email', 'invisio' ),
+					'default'     => 'info@invisio.ie',
+					'sanitize'    => 'sanitize_email',
+					'description' => __( 'Used in the footer and for email links across the site.', 'invisio' ),
+				),
+				'contact_phone'    => array(
+					'label'   => __( 'Phone', 'invisio' ),
+					'default' => '+353 (0)1 234 5678',
+				),
+				'contact_location' => array(
+					'label'   => __( 'Location', 'invisio' ),
+					'default' => 'Dublin, Ireland',
+				),
+				'footer_blurb'     => array(
+					'label'   => __( 'Footer blurb', 'invisio' ),
+					'default' => 'Training, facilitation and coaching.',
+					'textarea' => true,
+				),
 			),
 		),
 	);

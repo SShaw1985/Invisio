@@ -4,7 +4,10 @@
  *
  * @package Invisio
  */
-$email = invisio_email();
+$email    = invisio_email();
+$phone    = invisio_phone();
+$location = invisio_location();
+$tel      = $phone ? preg_replace( '/[^\d+]/', '', $phone ) : '';
 ?>
   </main>
 
@@ -18,7 +21,7 @@ $email = invisio_email();
     </div>
     <div class="wrap footer-grid">
       <div>
-        <p><?php esc_html_e( 'Training, facilitation and coaching.', 'invisio' ); ?></p>
+        <p><?php echo esc_html( invisio_mod( 'footer_blurb', 'Training, facilitation and coaching.' ) ); ?></p>
       </div>
       <div>
         <h4><?php esc_html_e( 'Company', 'invisio' ); ?></h4>
@@ -72,9 +75,21 @@ $email = invisio_email();
       <div>
         <h4><?php esc_html_e( 'Contact', 'invisio' ); ?></h4>
         <ul>
-          <li><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></li>
-          <li>+353 (0)1 234 5678</li>
-          <li>Dublin, Ireland</li>
+          <?php if ( $email ) : ?>
+            <li><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></li>
+          <?php endif; ?>
+          <?php if ( $phone ) : ?>
+            <li>
+              <?php if ( $tel ) : ?>
+                <a href="tel:<?php echo esc_attr( $tel ); ?>"><?php echo esc_html( $phone ); ?></a>
+              <?php else : ?>
+                <?php echo esc_html( $phone ); ?>
+              <?php endif; ?>
+            </li>
+          <?php endif; ?>
+          <?php if ( $location ) : ?>
+            <li><?php echo esc_html( $location ); ?></li>
+          <?php endif; ?>
         </ul>
       </div>
     </div>
